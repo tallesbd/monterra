@@ -9,21 +9,83 @@ type IconMapping = Record<SymbolViewProps["name"], ComponentProps<typeof Materia
 type IconSymbolName = keyof typeof MAPPING;
 
 /**
- * Add your SF Symbols to Material Icons mappings here.
- * - see Material Icons in the [Icons Directory](https://icons.expo.fyi).
- * - see SF Symbols in the [SF Symbols](https://developer.apple.com/sf-symbols/) app.
+ * SF Symbols to Material Icons mappings for ManualLuxo app.
  */
 const MAPPING = {
+  // Tab bar icons
   "house.fill": "home",
-  "paperplane.fill": "send",
-  "chevron.left.forwardslash.chevron.right": "code",
+  "book.fill": "menu-book",
+  "wrench.and.screwdriver.fill": "build",
+  "doc.text.fill": "description",
+  "person.fill": "person",
+  
+  // Navigation icons
   "chevron.right": "chevron-right",
+  "chevron.left": "chevron-left",
+  "chevron.down": "expand-more",
+  "chevron.up": "expand-less",
+  "xmark": "close",
+  "plus": "add",
+  "minus": "remove",
+  
+  // Action icons
+  "magnifyingglass": "search",
+  "bell.fill": "notifications",
+  "bell.badge.fill": "notifications-active",
+  "camera.fill": "photo-camera",
+  "photo.fill": "photo",
+  "paperplane.fill": "send",
+  "square.and.arrow.up": "share",
+  "arrow.down.circle.fill": "download",
+  "checkmark.circle.fill": "check-circle",
+  "exclamationmark.triangle.fill": "warning",
+  "exclamationmark.circle.fill": "error",
+  "info.circle.fill": "info",
+  "star.fill": "star",
+  "star": "star-border",
+  "heart.fill": "favorite",
+  "heart": "favorite-border",
+  "trash.fill": "delete",
+  "pencil": "edit",
+  "gear": "settings",
+  "phone.fill": "phone",
+  "envelope.fill": "email",
+  "location.fill": "location-on",
+  "clock.fill": "schedule",
+  "calendar": "event",
+  
+  // Status icons
+  "checkmark": "check",
+  "xmark.circle.fill": "cancel",
+  "hourglass": "hourglass-empty",
+  "arrow.clockwise": "refresh",
+  
+  // Category icons
+  "drop.fill": "water-drop",
+  "bolt.fill": "bolt",
+  "paintbrush.fill": "brush",
+  "hammer.fill": "construction",
+  "thermometer": "thermostat",
+  "wind": "air",
+  "flame.fill": "local-fire-department",
+  "lock.fill": "lock",
+  "shield.fill": "security",
+  "doc.badge.clock.fill": "history",
+  "signature": "draw",
+  
+  // Misc
+  "chevron.left.forwardslash.chevron.right": "code",
+  "ellipsis": "more-horiz",
+  "line.3.horizontal": "menu",
+  "qrcode": "qr-code",
+  "building.2.fill": "apartment",
+  "person.2.fill": "people",
+  "folder.fill": "folder",
+  "doc.fill": "article",
 } as IconMapping;
 
 /**
  * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.
- * This ensures a consistent look across platforms, and optimal resource usage.
- * Icon `name`s are based on SF Symbols and require manual mapping to Material Icons.
  */
 export function IconSymbol({
   name,
@@ -39,3 +101,5 @@ export function IconSymbol({
 }) {
   return <MaterialIcons color={color} size={size} name={MAPPING[name]} style={style} />;
 }
+
+export type { IconSymbolName };
