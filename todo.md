@@ -154,18 +154,21 @@
 ## Próximas Funcionalidades (Backlog)
 
 - [x] Integração com autenticação OAuth real
-- [ ] Sincronização de dados com backend (banco de dados)
+- [x] Sincronização de dados com backend (banco de dados)
 - [x] Upload de fotos para servidor S3
 - [x] Notificações push em tempo real
 - [x] Relatórios gerenciais em PDF
-- [ ] Dashboard de analytics
+- [x] Dashboard de analytics
 - [ ] Integração com sistemas de construtoras
 - [x] Calendário de manutenções com lembretes
 - [x] Checklist de inspeção configurável
 - [ ] Exportação certificada de provas
-- [ ] Modo offline com sincronização
+- [x] Modo offline com sincronização
 - [ ] Integração com BIM/IFC
 - [ ] Reconhecimento de imagem com IA
+- [ ] Assinatura digital certificada (ICP-Brasil)
+- [ ] Integração com WhatsApp Business
+- [ ] Dashboard para síndicos/administradores
 
 
 ---
@@ -267,3 +270,56 @@
 - [x] Testes de autenticação e sessão
 - [x] Testes de integração entre módulos
 
+
+
+---
+
+## Sprint v5.0 - Sincronização, Offline e Analytics (CONCLUÍDO)
+
+### Sincronização com Banco de Dados PostgreSQL
+- [x] Criar schemas Drizzle para todas as entidades
+- [x] Implementar rotas tRPC para CRUD de tickets
+- [x] Implementar rotas tRPC para CRUD de patologias
+- [x] Implementar rotas tRPC para CRUD de registros As-Built
+- [x] Implementar rotas tRPC para CRUD de manutenções
+- [x] Implementar rotas tRPC para CRUD de checklists
+- [x] Implementar rotas tRPC para dossiê jurídico
+- [x] Rotas de analytics agregadas
+- [x] Sincronização bidirecional de dados
+- [x] Resolução de conflitos (última escrita vence)
+- [x] Indicador de status de sincronização na UI
+
+### Modo Offline com Cache Local
+- [x] Criar serviço de cache com AsyncStorage (OfflineSyncService)
+- [x] Detectar status de conexão (NetInfo)
+- [x] Fila de operações pendentes offline
+- [x] Sincronização automática ao reconectar
+- [x] Indicador visual de modo offline (OfflineIndicator)
+- [x] Banner de status offline (OfflineBanner)
+- [x] Hook useOfflineStatus
+- [x] Cache de manuais para acesso offline
+- [x] Persistência de fotos localmente antes do upload
+- [x] Operações offline-first (create, update, delete)
+- [x] Retry automático com contador de tentativas
+
+### Dashboard de Analytics
+- [x] Tela de dashboard com métricas gerais
+- [x] Seletor de período (7d, 30d, 90d, 1 ano)
+- [x] Cards de resumo (Tickets, Manutenções, Patologias, Taxa Checklist)
+- [x] KPIs destacados (Dias médios resolução, % concluídas, atrasadas)
+- [x] Gráfico de pizza - Tickets por status
+- [x] Gráfico de barras - Tickets por mês
+- [x] Barras horizontais - Manutenções por tipo
+- [x] Grid de severidade - Patologias
+- [x] Anel de progresso - Taxa de checklists
+- [x] Link no dashboard do técnico
+
+### Testes da v5
+- [x] Testes de schemas do banco de dados
+- [x] Testes de fila de sincronização
+- [x] Testes de operações CRUD
+- [x] Testes de status de conexão
+- [x] Testes de cache management
+- [x] Testes de cálculo de métricas
+- [x] Testes de analytics (períodos, estatísticas, agregações)
+- [x] Testes de integração offline-online

@@ -319,6 +319,44 @@ export default function TechnicianDashboardScreen() {
           <IconSymbol name="chevron.right" size={16} color={colors.muted} />
         </TouchableOpacity>
 
+        {/* Analytics Link */}
+        <TouchableOpacity
+          className="mx-6 mb-4 bg-purple-500/10 rounded-xl p-4 border border-purple-500/20 flex-row items-center"
+          activeOpacity={0.8}
+          onPress={() => {
+            handleHaptic();
+            router.push("/technician/analytics" as any);
+          }}
+        >
+          <View className="w-12 h-12 rounded-xl bg-purple-500/20 items-center justify-center mr-4">
+            <IconSymbol name="chart.bar.fill" size={24} color="#8B5CF6" />
+          </View>
+          <View className="flex-1">
+            <Text className="text-base font-semibold text-foreground">Dashboard Analytics</Text>
+            <Text className="text-xs text-muted">Métricas, gráficos e indicadores</Text>
+          </View>
+          <IconSymbol name="chevron.right" size={16} color={colors.muted} />
+        </TouchableOpacity>
+
+        {/* Checklists Link */}
+        <TouchableOpacity
+          className="mx-6 mb-4 bg-cyan-500/10 rounded-xl p-4 border border-cyan-500/20 flex-row items-center"
+          activeOpacity={0.8}
+          onPress={() => {
+            handleHaptic();
+            router.push("/technician/checklists" as any);
+          }}
+        >
+          <View className="w-12 h-12 rounded-xl bg-cyan-500/20 items-center justify-center mr-4">
+            <IconSymbol name="checklist" size={24} color="#06B6D4" />
+          </View>
+          <View className="flex-1">
+            <Text className="text-base font-semibold text-foreground">Checklists de Inspeção</Text>
+            <Text className="text-xs text-muted">Templates e execuções de vistorias</Text>
+          </View>
+          <IconSymbol name="chevron.right" size={16} color={colors.muted} />
+        </TouchableOpacity>
+
         {/* Reports Link */}
         <TouchableOpacity
           className="mx-6 mb-4 bg-success/10 rounded-xl p-4 border border-success/20 flex-row items-center"
