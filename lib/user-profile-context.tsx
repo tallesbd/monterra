@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Tipos de perfil de usuário
-export type UserProfileType = "owner" | "technician" | "manager";
+export type UserProfileType = "owner" | "technician" | "manager" | "builder";
 
 export interface UserProfile {
   type: UserProfileType;
@@ -32,6 +32,26 @@ export interface UserProfile {
       name: string;
       units: number;
       address: string;
+    }[];
+    permissions: string[];
+  };
+  // Dados específicos da construtora
+  builderData?: {
+    id: string;
+    companyName: string;
+    cnpj: string;
+    role: "engenheiro" | "mestre_obras" | "tecnico_seguranca" | "gestor_qualidade" | "admin";
+    crea?: string;
+    projects: {
+      id: string;
+      name: string;
+      address: string;
+      status: "planning" | "in_progress" | "finishing" | "delivered";
+      totalUnits: number;
+      completedUnits: number;
+      startDate: string;
+      expectedDelivery: string;
+      currentPhase: string;
     }[];
     permissions: string[];
   };
@@ -109,6 +129,65 @@ export const DEMO_PROFILES: Record<UserProfileType, UserProfile> = {
         "manage_maintenances",
         "view_dossier",
         "manage_users",
+      ],
+    },
+  },
+  builder: {
+    type: "builder",
+    name: "Eng. Marcos Oliveira",
+    email: "marcos.oliveira@construtoraalpha.com.br",
+    builderData: {
+      id: "builder-001",
+      companyName: "Construtora Alpha Premium",
+      cnpj: "12.345.678/0001-90",
+      role: "engenheiro",
+      crea: "CREA-SP 987654",
+      projects: [
+        {
+          id: "proj-001",
+          name: "Edifício Grand Palais",
+          address: "Av. Brigadeiro Faria Lima, 3500 - São Paulo",
+          status: "finishing",
+          totalUnits: 48,
+          completedUnits: 42,
+          startDate: "2022-03-15",
+          expectedDelivery: "2025-06-30",
+          currentPhase: "Acabamentos Finais",
+        },
+        {
+          id: "proj-002",
+          name: "Residencial Mont Blanc",
+          address: "Rua Oscar Freire, 1200 - São Paulo",
+          status: "in_progress",
+          totalUnits: 32,
+          completedUnits: 18,
+          startDate: "2023-01-10",
+          expectedDelivery: "2026-03-15",
+          currentPhase: "Instalações Elétricas",
+        },
+        {
+          id: "proj-003",
+          name: "Torre Lumière",
+          address: "Av. Paulista, 2500 - São Paulo",
+          status: "planning",
+          totalUnits: 64,
+          completedUnits: 0,
+          startDate: "2025-02-01",
+          expectedDelivery: "2028-12-31",
+          currentPhase: "Projeto Executivo",
+        },
+      ],
+      permissions: [
+        "manage_projects",
+        "register_phases",
+        "upload_documents",
+        "manage_warranties",
+        "register_invoices",
+        "generate_manual",
+        "view_analytics",
+        "export_reports",
+        "manage_team",
+        "approve_phases",
       ],
     },
   },

@@ -57,6 +57,19 @@ const PROFILE_OPTIONS: ProfileOption[] = [
       "Relatórios e analytics",
     ],
   },
+  {
+    type: "builder",
+    title: "Construtora",
+    description: "Registre processos executivos, garantias e componha manuais",
+    icon: "hammer.fill",
+    color: "error",
+    features: [
+      "Registro de etapas de obra",
+      "Banco de notas fiscais",
+      "Gestão de garantias",
+      "Composição automática de manuais",
+    ],
+  },
 ];
 
 export default function SelectProfileScreen() {
@@ -78,6 +91,8 @@ export default function SelectProfileScreen() {
         return colors.warning;
       case "success":
         return colors.success;
+      case "error":
+        return colors.error;
       default:
         return colors.primary;
     }
@@ -92,6 +107,8 @@ export default function SelectProfileScreen() {
         router.replace("/(technician)");
       } else if (type === "manager") {
         router.replace("/(manager)");
+      } else if (type === "builder") {
+        router.replace("/(builder)");
       } else {
         router.replace("/(tabs)");
       }

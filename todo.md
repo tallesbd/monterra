@@ -159,7 +159,7 @@
 - [x] Notificações push em tempo real
 - [x] Relatórios gerenciais em PDF
 - [x] Dashboard de analytics
-- [ ] Integração com sistemas de construtoras
+- [x] Integração com sistemas de construtoras (Módulo Construtora v7)
 - [x] Calendário de manutenções com lembretes
 - [x] Checklist de inspeção configurável
 - [ ] Exportação certificada de provas
@@ -376,3 +376,72 @@
 - [x] Testes do dashboard síndico
 - [x] Testes de responsividade web
 - [x] Testes de PWA e Service Worker
+
+
+---
+
+## Sprint v7.0 - Módulo Integração Construtora (CONCLUÍDO)
+
+### Perfil e Dashboard da Construtora
+- [x] Novo perfil de usuário: Construtora
+- [x] Dashboard com visão de todos os empreendimentos
+- [x] Métricas de progresso por obra
+- [x] Status de documentação por unidade
+- [x] Alertas de pendências de registro
+
+### Sistema de Etapas de Obra
+- [x] Cadastro de empreendimentos
+- [x] Definição de etapas padrão (Fundação, Estrutura, Alvenaria, etc.)
+- [x] Registro de processos executivos por etapa
+- [x] Upload de fotos por processo
+- [x] Checklist de conformidade por etapa
+- [x] Timeline de execução da obra
+- [x] Responsável técnico por etapa
+- [x] Aprovação de etapas concluídas
+
+### Registro de Itens em Garantia
+- [x] Cadastro de itens instalados com garantia
+- [x] Upload de fotos da instalação
+- [x] Vinculação com etapa de obra
+- [x] Data de instalação e início da garantia
+- [x] Fotos de antes/durante/depois da instalação
+- [x] Localização do item na unidade
+- [x] QR Code para rastreabilidade
+
+### Banco de Dados de Notas Fiscais
+- [x] Upload de notas fiscais (PDF/imagem)
+- [x] Cadastro de itens com quantidade e valor
+- [x] Vinculação NF com produto instalado
+- [x] Data de compra e número da NF
+- [x] Dados do fornecedor/fabricante (CNPJ)
+- [x] Período de garantia do fabricante
+- [x] Alertas de vencimento de garantia
+- [x] Histórico de NFs por empreendimento
+- [x] Filtros por fornecedor, período e valor
+
+### Composição Automática do Manual
+- [x] Geração automática de seções do manual (10 seções)
+- [x] Inclusão de fotos dos processos executivos
+- [x] Especificações técnicas dos materiais
+- [x] Informações de garantia consolidadas
+- [x] Contatos de fornecedores
+- [x] Instruções de manutenção baseadas nos materiais
+- [x] Opções de geração (fotos, NFs, QR codes)
+- [x] Cálculo de completude dos dados
+- [x] Estimativa de páginas
+- [x] Progresso de geração em tempo real
+
+### Rastreabilidade e Confiabilidade
+- [x] Hash de integridade para todos os registros
+- [x] Timestamp certificado (carimbo de tempo)
+- [x] Trilha de auditoria completa
+- [x] Assinatura digital do responsável técnico
+- [x] Certificado de conformidade por etapa
+- [x] Relatório de entrega do imóvel
+
+### Testes do Módulo Construtora
+- [x] Testes de registro de etapas
+- [x] Testes de upload de fotos e garantias
+- [x] Testes de notas fiscais
+- [x] Testes de geração de manual
+- [x] Testes de rastreabilidade e integração
