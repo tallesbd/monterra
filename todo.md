@@ -154,12 +154,60 @@
 ## Próximas Funcionalidades (Backlog)
 
 - [ ] Integração com autenticação OAuth real
-- [ ] Sincronização de dados com backend
-- [ ] Upload de fotos para servidor S3
+- [ ] Sincronização de dados com backend (banco de dados)
+- [x] Upload de fotos para servidor S3
 - [ ] Notificações push em tempo real
-- [ ] Relatórios gerenciais em PDF
+- [x] Relatórios gerenciais em PDF
 - [ ] Dashboard de analytics
 - [ ] Integração com sistemas de construtoras
-- [ ] Calendário de manutenções com lembretes
+- [x] Calendário de manutenções com lembretes
 - [ ] Checklist de inspeção configurável
 - [ ] Exportação certificada de provas
+
+
+---
+
+## Sprint Atual - Novas Funcionalidades (CONCLUÍDO)
+
+### Upload de Fotos para Servidor
+- [x] Configurar integração com S3/Storage do backend
+- [x] Criar serviço de upload de fotos
+- [x] Implementar progress bar de upload
+- [x] Sincronização de fotos entre dispositivos
+- [x] Backup automático de evidências
+- [x] Rotas tRPC para upload único e em lote
+- [x] Geração de hash de integridade no servidor
+- [x] Retry automático para uploads falhados
+
+### Calendário de Manutenções
+- [x] Criar tela de calendário mensal
+- [x] Visualização de manutenções por dia
+- [x] Navegação entre meses
+- [x] Indicadores visuais por tipo de manutenção
+- [x] Detalhes da manutenção ao tocar no dia
+- [x] Estatísticas do mês (agendadas, em andamento, concluídas, atrasadas)
+- [x] Botão "Hoje" para navegação rápida
+- [x] Legenda de cores por status
+- [x] Link no dashboard do técnico
+
+### Relatórios Gerenciais em PDF
+- [x] Relatório consolidado de patologias
+- [x] Relatório de registros As-Built
+- [x] Relatório de manutenções
+- [x] Relatório Consolidado
+- [x] Geração de HTML otimizado para impressão
+- [x] Compartilhamento via expo-sharing
+- [x] Inclusão de fotos com hash de integridade
+- [x] Estilos profissionais com badges de status
+- [x] Tela de seleção de relatórios
+- [x] Histórico de relatórios recentes
+- [x] Link no dashboard do técnico
+
+### Testes das Novas Funcionalidades
+- [x] Testes de geração de hash
+- [x] Testes de extração de nome de arquivo
+- [x] Testes de categorias de foto
+- [x] Testes de cálculo de dias no mês
+- [x] Testes de estatísticas de manutenção
+- [x] Testes de estrutura de relatórios
+- [x] Testes de integração upload-relatório

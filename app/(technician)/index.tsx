@@ -281,6 +281,25 @@ export default function TechnicianDashboardScreen() {
           {tickets.map(renderTicketCard)}
         </View>
 
+        {/* Calendar Link */}
+        <TouchableOpacity
+          className="mx-6 mb-4 bg-accent/10 rounded-xl p-4 border border-accent/20 flex-row items-center"
+          activeOpacity={0.8}
+          onPress={() => {
+            handleHaptic();
+            router.push("/technician/calendar" as any);
+          }}
+        >
+          <View className="w-12 h-12 rounded-xl bg-accent/20 items-center justify-center mr-4">
+            <IconSymbol name="calendar" size={24} color={colors.accent} />
+          </View>
+          <View className="flex-1">
+            <Text className="text-base font-semibold text-foreground">Calendário de Manutenções</Text>
+            <Text className="text-xs text-muted">Visualização mensal e lembretes</Text>
+          </View>
+          <IconSymbol name="chevron.right" size={16} color={colors.muted} />
+        </TouchableOpacity>
+
         {/* Maintenance Link */}
         <TouchableOpacity
           className="mx-6 mb-4 bg-primary/10 rounded-xl p-4 border border-primary/20 flex-row items-center"
@@ -291,11 +310,30 @@ export default function TechnicianDashboardScreen() {
           }}
         >
           <View className="w-12 h-12 rounded-xl bg-primary/20 items-center justify-center mr-4">
-            <IconSymbol name="calendar" size={24} color={colors.primary} />
+            <IconSymbol name="wrench.and.screwdriver.fill" size={24} color={colors.primary} />
           </View>
           <View className="flex-1">
             <Text className="text-base font-semibold text-foreground">Gestão de Manutenção</Text>
-            <Text className="text-xs text-muted">Cronograma, preventivas e corretivas</Text>
+            <Text className="text-xs text-muted">Lista, filtros e detalhes</Text>
+          </View>
+          <IconSymbol name="chevron.right" size={16} color={colors.muted} />
+        </TouchableOpacity>
+
+        {/* Reports Link */}
+        <TouchableOpacity
+          className="mx-6 mb-4 bg-success/10 rounded-xl p-4 border border-success/20 flex-row items-center"
+          activeOpacity={0.8}
+          onPress={() => {
+            handleHaptic();
+            router.push("/technician/reports" as any);
+          }}
+        >
+          <View className="w-12 h-12 rounded-xl bg-success/20 items-center justify-center mr-4">
+            <IconSymbol name="doc.text.fill" size={24} color={colors.success} />
+          </View>
+          <View className="flex-1">
+            <Text className="text-base font-semibold text-foreground">Relatórios Gerenciais</Text>
+            <Text className="text-xs text-muted">Gerar PDF de patologias, As-Built e manutenções</Text>
           </View>
           <IconSymbol name="chevron.right" size={16} color={colors.muted} />
         </TouchableOpacity>
