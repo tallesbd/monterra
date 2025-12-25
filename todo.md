@@ -153,16 +153,19 @@
 
 ## Próximas Funcionalidades (Backlog)
 
-- [ ] Integração com autenticação OAuth real
+- [x] Integração com autenticação OAuth real
 - [ ] Sincronização de dados com backend (banco de dados)
 - [x] Upload de fotos para servidor S3
-- [ ] Notificações push em tempo real
+- [x] Notificações push em tempo real
 - [x] Relatórios gerenciais em PDF
 - [ ] Dashboard de analytics
 - [ ] Integração com sistemas de construtoras
 - [x] Calendário de manutenções com lembretes
-- [ ] Checklist de inspeção configurável
+- [x] Checklist de inspeção configurável
 - [ ] Exportação certificada de provas
+- [ ] Modo offline com sincronização
+- [ ] Integração com BIM/IFC
+- [ ] Reconhecimento de imagem com IA
 
 
 ---
@@ -211,3 +214,56 @@
 - [x] Testes de estatísticas de manutenção
 - [x] Testes de estrutura de relatórios
 - [x] Testes de integração upload-relatório
+
+
+---
+
+## Sprint v4.0 - Funcionalidades Avançadas (CONCLUÍDO)
+
+### Notificações Push
+- [x] Configurar expo-notifications
+- [x] Registrar token de push no servidor
+- [x] Criar serviço de notificações local
+- [x] Notificações de vencimento de manutenção
+- [x] Notificações de novos tickets
+- [x] Notificações de atualizações de patologias
+- [x] Tela de configurações de notificações
+- [x] Preferências por categoria
+- [x] Horário de silêncio configurável
+
+### Checklist de Inspeção Configurável
+- [x] Criar modelo de dados para checklists
+- [x] Tela de templates de checklist
+- [x] Templates padrão por categoria (Hidráulica, Elétrica, Estrutural, etc.)
+- [x] Itens configuráveis por categoria (checkbox, texto, número, foto, rating)
+- [x] Tela de início de execução com dados da vistoria
+- [x] Tela de execução de checklist com todos os tipos de itens
+- [x] Captura de fotos por item
+- [x] Validação de itens obrigatórios
+- [x] Barra de progresso em tempo real
+- [x] Tela de assinatura digital com canvas
+- [x] Finalização com assinatura e observações
+- [x] Histórico de checklists executados
+- [x] Estatísticas de execuções
+
+### Autenticação OAuth Real
+- [x] Integrar com Manus OAuth
+- [x] Tela de login com OAuth
+- [x] Contexto de autenticação global (AuthProvider)
+- [x] Exibição de informações do usuário autenticado
+- [x] Botão de logout funcional
+- [x] Suporte a login como convidado
+- [x] Atualização da tela de seleção de perfil
+- [x] Integração com o layout raiz
+
+### Testes da v4
+- [x] Testes de categorias de notificação
+- [x] Testes de agendamento de notificações
+- [x] Testes de preferências de notificação
+- [x] Testes de validação de templates de checklist
+- [x] Testes de execução de checklist
+- [x] Testes de categorias de checklist
+- [x] Testes de validação de assinatura
+- [x] Testes de autenticação e sessão
+- [x] Testes de integração entre módulos
+

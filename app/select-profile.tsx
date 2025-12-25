@@ -6,6 +6,7 @@ import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol, IconSymbolName } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { useUserProfile, UserProfileType } from "@/lib/user-profile-context";
+import { useAuthContext } from "@/lib/auth-context";
 
 interface ProfileOption {
   type: UserProfileType;
@@ -45,6 +46,7 @@ const PROFILE_OPTIONS: ProfileOption[] = [
 export default function SelectProfileScreen() {
   const colors = useColors();
   const { switchProfile, isLoading } = useUserProfile();
+  const { user, isAuthenticated, logout } = useAuthContext();
 
   const handleHaptic = () => {
     if (Platform.OS !== "web") {
@@ -69,13 +71,51 @@ export default function SelectProfileScreen() {
 
   return (
     <ScreenContainer edges={["top", "left", "right", "bottom"]} className="px-6">
-      {/* Logo */}
-      <View className="items-center pt-12 pb-8">
-        <View className="w-20 h-20 rounded-2xl bg-primary items-center justify-center mb-4">
-          <IconSymbol name="building.2.fill" size={40} color="#FFFFFF" />
-        </View>
-        <Text className="text-2xl font-bold text-foreground">ManualLuxo</Text>
-        <Text className="text-sm text-muted mt-1">Selecione seu perfil de acesso</Text>
+      {/* Header com usuário */}
+      <View className="items-center pt-8 pb-6">
+        {isAuthenticated && user ? (
+          <View className="items-center">
+            <View className="w-16 h-16 rounded-full bg-primary items-center justify-center mb-3">
+              <Text className="text-xl font-bold text-white">
+                {user.name?.split(" ").map(n => n[0]).join("").slice(0, 2) || "U"}
+              </Text>
+            </View>
+            <Text className="text-lg font-semibold text-foreground">
+              Olá, {user.name?.split(" ")[0] || "Usuário"}
+            </Text>
+            <Text className="text-sm text-muted">{user.email}</Text>
+            <TouchableOpacity
+              className="mt-2 px-3 py-1 rounded-full bg-surface border border-border"
+              onPress={async () => {
+                handleHaptic();
+                await logout();
+                router.replace("/login" as any);
+              }}
+            >
+              <Text className="text-xs text-muted">Sair</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <View className="items-center">
+            <View className="w-16 h-16 rounded-2xl bg-primary items-center justify-center mb-3">
+              <IconSymbol name="building.2.fill" size={32} color="#FFFFFF" />
+            </View>
+            <Text className="text-xl font-bold text-foreground">ManualLuxo</Text>
+            <TouchableOpacity
+              className="mt-2 px-4 py-2 rounded-full bg-primary"
+              onPress={() => {
+                handleHaptic();
+                router.push("/login" as any);
+              }}
+            >
+              <Text className="text-sm font-medium text-white">Fazer Login</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      </View>
+
+      <View className="items-center mb-4">
+        <Text className="text-base font-medium text-foreground">Selecione seu perfil de acesso</Text>
       </View>
 
       {/* Profile Options */}

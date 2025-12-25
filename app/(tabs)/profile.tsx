@@ -1,5 +1,6 @@
 import { ScrollView, Text, View, TouchableOpacity, Switch, Platform, Linking } from "react-native";
 import { useState } from "react";
+import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 
 import { ScreenContainer } from "@/components/screen-container";
@@ -238,23 +239,23 @@ export default function ProfileScreen() {
         <View className="mx-6 mb-6">
           <Text className="text-lg font-semibold text-foreground mb-3">Configurações</Text>
           <View className="bg-surface rounded-xl px-4 border border-border">
-            {renderSettingRow(
+            {renderMenuRow(
               "bell.fill",
               "Notificações",
-              notificationsEnabled,
-              setNotificationsEnabled
+              "Configurar alertas e lembretes",
+              () => router.push("/settings/notifications" as any)
+            )}
+            {renderMenuRow(
+              "list.bullet.clipboard.fill",
+              "Checklists de Inspeção",
+              "Templates e histórico",
+              () => router.push("/technician/checklists" as any)
             )}
             {renderSettingRow(
-              "calendar",
-              "Alertas de Manutenção",
-              maintenanceAlerts,
-              setMaintenanceAlerts
-            )}
-            {renderSettingRow(
-              "wrench.and.screwdriver.fill",
-              "Atualizações de Tickets",
-              ticketUpdates,
-              setTicketUpdates
+              "moon.fill",
+              "Modo Escuro",
+              false,
+              () => {}
             )}
           </View>
         </View>
