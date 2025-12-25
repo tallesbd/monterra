@@ -1,0 +1,68 @@
+{
+  "name": "ManualLuxo",
+  "short_name": "ManualLuxo",
+  "description": "Plataforma integrada para manuais dinâmicos, gestão de assistência técnica e dossiê jurídico em edifícios residenciais de luxo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1628",
+  "theme_color": "#0A1628",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity", "utilities"],
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Manuais",
+      "short_name": "Manuais",
+      "description": "Acessar manuais do imóvel",
+      "url": "/(tabs)/manuals",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tickets",
+      "short_name": "Tickets",
+      "description": "Ver tickets de assistência técnica",
+      "url": "/(tabs)/tickets",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dossiê",
+      "short_name": "Dossiê",
+      "description": "Acessar dossiê jurídico",
+      "url": "/(tabs)/dossier",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela inicial do ManualLuxo"
+    },
+    {
+      "src": "/screenshot-desktop.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard do ManualLuxo"
+    }
+  ]
+}

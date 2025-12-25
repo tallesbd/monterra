@@ -5,7 +5,6 @@ import { SymbolWeight, SymbolViewProps } from "expo-symbols";
 import { ComponentProps } from "react";
 import { OpaqueColorValue, type StyleProp, type TextStyle } from "react-native";
 
-type IconMapping = Record<SymbolViewProps["name"], ComponentProps<typeof MaterialIcons>["name"]>;
 type IconSymbolName = keyof typeof MAPPING;
 
 /**
@@ -99,7 +98,31 @@ const MAPPING = {
   "tag.fill": "label",
   "link": "link",
   "arrow.up.arrow.down": "swap-vert",
-} as IconMapping;
+  
+  // Digital signature icons
+  "lock.shield.fill": "verified-user",
+  "signature.fill": "draw",
+  "doc.badge.checkmark": "task",
+  "qrcode.viewfinder": "qr-code-scanner",
+  
+  // WhatsApp & Communication
+  "message.fill": "message",
+  "bubble.left.and.bubble.right.fill": "forum",
+  "paperclip": "attach-file",
+  
+  // Dashboard & Analytics
+  "chart.pie.fill": "pie-chart",
+  "chart.line.uptrend.xyaxis": "trending-up",
+  "building.columns.fill": "account-balance",
+  "person.3.fill": "groups",
+  
+  // Web/PWA
+  "globe": "language",
+  "desktopcomputer": "computer",
+  "iphone": "smartphone",
+  "wifi": "wifi",
+  "wifi.slash": "wifi-off",
+} as Record<string, ComponentProps<typeof MaterialIcons>["name"]>;
 
 /**
  * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.

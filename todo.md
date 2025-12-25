@@ -166,9 +166,10 @@
 - [x] Modo offline com sincronização
 - [ ] Integração com BIM/IFC
 - [ ] Reconhecimento de imagem com IA
-- [ ] Assinatura digital certificada (ICP-Brasil)
-- [ ] Integração com WhatsApp Business
-- [ ] Dashboard para síndicos/administradores
+- [x] Assinatura digital certificada (ICP-Brasil)
+- [x] Integração com WhatsApp Business
+- [x] Dashboard para síndicos/administradores
+- [x] Versão web otimizada com PWA
 
 
 ---
@@ -323,3 +324,55 @@
 - [x] Testes de cálculo de métricas
 - [x] Testes de analytics (períodos, estatísticas, agregações)
 - [x] Testes de integração offline-online
+
+
+---
+
+## Sprint v6.0 - Assinatura Digital, WhatsApp e Dashboard Síndico (CONCLUÍDO)
+
+### Assinatura Digital Certificada (ICP-Brasil)
+- [x] Criar modelo de dados para certificados digitais
+- [x] Implementar validação de certificados A1/A3
+- [x] Tela de upload e gerenciamento de certificados
+- [x] Assinatura de documentos do dossiê
+- [x] Verificação de assinatura com carimbo de tempo
+- [x] Relatório de autenticidade com QR Code
+- [x] Integração com autoridades certificadoras
+- [x] Histórico de assinaturas por documento
+
+### Integração WhatsApp Business
+- [x] Configurar WhatsApp Business API
+- [x] Criar serviço de envio de mensagens
+- [x] Templates de mensagens para notificações
+- [x] Notificações de novos tickets
+- [x] Notificações de atualizações de status
+- [x] Notificações de vencimento de manutenção
+- [x] Configurações de preferências por usuário
+- [x] Histórico de mensagens enviadas
+
+### Dashboard para Síndicos/Administradores
+- [x] Tela de seleção de perfil (adicionar Síndico)
+- [x] Dashboard consolidado de todos os imóveis
+- [x] Métricas agregadas por empreendimento
+- [x] Visão geral de tickets por prédio
+- [x] Estatísticas de manutenções
+- [x] Relatório de patologias críticas
+- [x] Gestão de técnicos e atribuições
+- [x] Exportação de relatórios consolidados
+
+### Otimização Web/Browser
+- [x] Configurar PWA (Progressive Web App)
+- [x] Service Worker para cache offline
+- [x] Manifest.json para instalação
+- [x] Responsividade para desktop e tablet
+- [x] Navegação adaptativa (sidebar em desktop)
+- [x] Componentes responsivos (ResponsiveContainer, ResponsiveGrid)
+- [x] Hook useResponsive para breakpoints
+- [x] Ícones PWA (192x192, 512x512)
+
+### Testes da v6
+- [x] Testes de assinatura digital
+- [x] Testes de integração WhatsApp
+- [x] Testes do dashboard síndico
+- [x] Testes de responsividade web
+- [x] Testes de PWA e Service Worker

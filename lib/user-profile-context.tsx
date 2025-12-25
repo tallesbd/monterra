@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Tipos de perfil de usuário
-export type UserProfileType = "owner" | "technician";
+export type UserProfileType = "owner" | "technician" | "manager";
 
 export interface UserProfile {
   type: UserProfileType;
@@ -22,6 +22,18 @@ export interface UserProfile {
     propertyId: string;
     propertyName: string;
     unit: string;
+  };
+  // Dados específicos do síndico/administrador
+  managerData?: {
+    id: string;
+    role: "sindico" | "administrador" | "zelador";
+    properties: {
+      id: string;
+      name: string;
+      units: number;
+      address: string;
+    }[];
+    permissions: string[];
   };
 }
 
@@ -60,6 +72,44 @@ export const DEMO_PROFILES: Record<UserProfileType, UserProfile> = {
       specialties: ["Hidráulica", "Elétrica", "Climatização"],
       certifications: ["CREA-SP 123456", "NR-10", "NR-35"],
       assignedProperties: ["Edifício Grand Palais", "Residencial Mont Blanc", "Torre Lumière"],
+    },
+  },
+  manager: {
+    type: "manager",
+    name: "Carlos Andrade",
+    email: "carlos.andrade@grandpalais.com.br",
+    managerData: {
+      id: "mgr-001",
+      role: "sindico",
+      properties: [
+        {
+          id: "prop-001",
+          name: "Edifício Grand Palais",
+          units: 48,
+          address: "Av. Brigadeiro Faria Lima, 3500 - São Paulo",
+        },
+        {
+          id: "prop-002",
+          name: "Residencial Mont Blanc",
+          units: 32,
+          address: "Rua Oscar Freire, 1200 - São Paulo",
+        },
+        {
+          id: "prop-003",
+          name: "Torre Lumière",
+          units: 64,
+          address: "Av. Paulista, 2500 - São Paulo",
+        },
+      ],
+      permissions: [
+        "view_all_tickets",
+        "manage_technicians",
+        "view_analytics",
+        "export_reports",
+        "manage_maintenances",
+        "view_dossier",
+        "manage_users",
+      ],
     },
   },
 };
