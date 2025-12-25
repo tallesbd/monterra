@@ -82,6 +82,23 @@ const MAPPING = {
   "person.2.fill": "people",
   "folder.fill": "folder",
   "doc.fill": "article",
+  
+  // Technician AT module icons
+  "chart.bar.fill": "bar-chart",
+  "doc.badge.plus": "note-add",
+  "exclamationmark.octagon.fill": "report",
+  "xmark.octagon.fill": "dangerous",
+  "umbrella.fill": "umbrella",
+  "ellipsis.circle.fill": "more-horiz",
+  "checkmark.seal.fill": "verified",
+  "xmark.seal.fill": "gpp-bad",
+  "rectangle.portrait.and.arrow.right": "logout",
+  "arrow.triangle.2.circlepath": "sync",
+  "play.fill": "play-arrow",
+  "plus.circle.fill": "add-circle",
+  "tag.fill": "label",
+  "link": "link",
+  "arrow.up.arrow.down": "swap-vert",
 } as IconMapping;
 
 /**

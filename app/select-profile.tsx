@@ -1,0 +1,129 @@
+import { Text, View, TouchableOpacity, Platform, Image } from "react-native";
+import { router } from "expo-router";
+import * as Haptics from "expo-haptics";
+
+import { ScreenContainer } from "@/components/screen-container";
+import { IconSymbol, IconSymbolName } from "@/components/ui/icon-symbol";
+import { useColors } from "@/hooks/use-colors";
+import { useUserProfile, UserProfileType } from "@/lib/user-profile-context";
+
+interface ProfileOption {
+  type: UserProfileType;
+  title: string;
+  description: string;
+  icon: IconSymbolName;
+  features: string[];
+}
+
+const PROFILE_OPTIONS: ProfileOption[] = [
+  {
+    type: "owner",
+    title: "Proprietário",
+    description: "Acesse manuais, acompanhe tickets e gerencie seu imóvel",
+    icon: "house.fill",
+    features: [
+      "Manuais interativos do imóvel",
+      "Acompanhamento de tickets",
+      "Dossiê jurídico",
+      "Alertas de manutenção",
+    ],
+  },
+  {
+    type: "technician",
+    title: "Técnico AT",
+    description: "Gerencie atendimentos, registre As-Built e documente patologias",
+    icon: "wrench.and.screwdriver.fill",
+    features: [
+      "Dashboard de atendimentos",
+      "Coleta de fotos e evidências",
+      "Registros As-Built",
+      "Documentação de patologias",
+    ],
+  },
+];
+
+export default function SelectProfileScreen() {
+  const colors = useColors();
+  const { switchProfile, isLoading } = useUserProfile();
+
+  const handleHaptic = () => {
+    if (Platform.OS !== "web") {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    }
+  };
+
+  const handleSelectProfile = async (type: UserProfileType) => {
+    handleHaptic();
+    try {
+      await switchProfile(type);
+      
+      if (type === "technician") {
+        router.replace("/(technician)");
+      } else {
+        router.replace("/(tabs)");
+      }
+    } catch (error) {
+      console.error("Error selecting profile:", error);
+    }
+  };
+
+  return (
+    <ScreenContainer edges={["top", "left", "right", "bottom"]} className="px-6">
+      {/* Logo */}
+      <View className="items-center pt-12 pb-8">
+        <View className="w-20 h-20 rounded-2xl bg-primary items-center justify-center mb-4">
+          <IconSymbol name="building.2.fill" size={40} color="#FFFFFF" />
+        </View>
+        <Text className="text-2xl font-bold text-foreground">ManualLuxo</Text>
+        <Text className="text-sm text-muted mt-1">Selecione seu perfil de acesso</Text>
+      </View>
+
+      {/* Profile Options */}
+      <View className="flex-1 justify-center gap-4">
+        {PROFILE_OPTIONS.map((option) => (
+          <TouchableOpacity
+            key={option.type}
+            className="bg-surface rounded-2xl p-5 border border-border"
+            activeOpacity={0.7}
+            onPress={() => handleSelectProfile(option.type)}
+            disabled={isLoading}
+          >
+            <View className="flex-row items-start">
+              <View className={`w-14 h-14 rounded-xl items-center justify-center mr-4 ${
+                option.type === "technician" ? "bg-warning/10" : "bg-primary/10"
+              }`}>
+                <IconSymbol
+                  name={option.icon}
+                  size={28}
+                  color={option.type === "technician" ? colors.warning : colors.primary}
+                />
+              </View>
+              <View className="flex-1">
+                <Text className="text-lg font-semibold text-foreground">{option.title}</Text>
+                <Text className="text-sm text-muted mt-1">{option.description}</Text>
+              </View>
+              <IconSymbol name="chevron.right" size={20} color={colors.muted} />
+            </View>
+
+            {/* Features */}
+            <View className="mt-4 pt-4 border-t border-border">
+              {option.features.map((feature, index) => (
+                <View key={index} className="flex-row items-center mb-2">
+                  <IconSymbol name="checkmark.circle.fill" size={14} color={colors.success} />
+                  <Text className="text-sm text-muted ml-2">{feature}</Text>
+                </View>
+              ))}
+            </View>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Footer */}
+      <View className="py-6 items-center">
+        <Text className="text-xs text-muted text-center">
+          Você pode trocar de perfil a qualquer momento nas configurações
+        </Text>
+      </View>
+    </ScreenContainer>
+  );
+}

@@ -86,3 +86,80 @@
 - [x] Testes unitários para sistema de dossiê
 - [x] Testes de configuração de tema
 - [x] Testes de validação de dados
+
+---
+
+## Módulo Assistência Técnica (Interface Dedicada)
+
+### Seleção de Perfil
+- [x] Tela de seleção de perfil (Proprietário / Técnico AT)
+- [x] Navegação diferenciada por perfil
+- [x] Persistência do perfil selecionado
+
+### Dashboard Técnico AT
+- [x] Visão geral de tickets atribuídos
+- [x] Métricas de atendimento
+- [x] Filtros por status, prioridade e empreendimento
+- [x] Acesso rápido a registros pendentes
+
+### Sistema de Coleta de Fotos
+- [x] Captura de fotos com câmera do dispositivo
+- [x] Geolocalização automática (GPS)
+- [x] Timestamp automático
+- [x] Galeria de fotos por ticket/registro
+- [x] Anotações nas fotos
+- [x] Categorização de fotos (antes/durante/depois)
+
+### Registros As-Built
+- [x] Formulário de registro As-Built
+- [x] Upload de documentos técnicos
+- [x] Vinculação com componentes do manual
+- [x] Histórico de alterações
+- [x] Assinatura digital do técnico
+- [x] Exportação de relatório As-Built
+
+### Patologias e Vícios Construtivos
+- [x] Cadastro de patologias identificadas
+- [x] Classificação por gravidade (leve/moderada/grave/crítica)
+- [x] Vinculação com garantia
+- [x] Fotos de evidência obrigatórias (mínimo 2)
+- [x] Laudo técnico simplificado
+- [x] Timeline de evolução da patologia
+- [x] Recomendações de reparo
+
+### Gestão de Manutenção
+- [x] Lista de manutenções (preventiva/corretiva/preditiva)
+- [x] Filtros por status
+- [x] Registro de intervenções
+- [x] Histórico completo por componente
+- [x] Alertas de vencimento (atrasadas)
+- [x] Vinculação com patologias e As-Built
+
+### Sistema de Provas
+- [x] Cadeia de custódia de evidências
+- [x] Hash de integridade para fotos
+- [x] Metadados completos (timestamp + GPS)
+- [x] Relatório de provas para dossiê jurídico
+- [x] Verificação de integridade
+
+### Testes do Módulo AT
+- [x] Testes do serviço de evidências fotográficas
+- [x] Testes do sistema de patologias
+- [x] Testes do sistema As-Built
+- [x] Testes do sistema de manutenção
+- [x] Testes do sistema de perfil de usuário
+
+---
+
+## Próximas Funcionalidades (Backlog)
+
+- [ ] Integração com autenticação OAuth real
+- [ ] Sincronização de dados com backend
+- [ ] Upload de fotos para servidor S3
+- [ ] Notificações push em tempo real
+- [ ] Relatórios gerenciais em PDF
+- [ ] Dashboard de analytics
+- [ ] Integração com sistemas de construtoras
+- [ ] Calendário de manutenções com lembretes
+- [ ] Checklist de inspeção configurável
+- [ ] Exportação certificada de provas
