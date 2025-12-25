@@ -122,6 +122,14 @@ const MAPPING = {
   "iphone": "smartphone",
   "wifi": "wifi",
   "wifi.slash": "wifi-off",
+  
+  // Builder module icons
+  "doc.text.image": "receipt-long",
+  "list.bullet.clipboard.fill": "assignment",
+  "checkmark.shield.fill": "verified-user",
+  "newspaper.fill": "article",
+  "doc.richtext.fill": "auto-stories",
+  "rectangle.stack.fill": "layers",
 } as Record<string, ComponentProps<typeof MaterialIcons>["name"]>;
 
 /**

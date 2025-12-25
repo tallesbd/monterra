@@ -65,12 +65,27 @@ export default function BuilderTabLayout() {
         }}
       />
       <Tabs.Screen
+        name="invoices"
+        options={{
+          title: "NFs",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={26} name="doc.text.image" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="manual-builder"
+        options={{
+          title: "Manual",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={26} name="doc.richtext.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="profile"
         options={{
-          title: "Perfil",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="person.fill" color={color} />
-          ),
+          href: null, // Hide from tab bar
         }}
       />
     </Tabs>

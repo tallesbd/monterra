@@ -445,3 +445,12 @@
 - [x] Testes de notas fiscais
 - [x] Testes de geração de manual
 - [x] Testes de rastreabilidade e integração
+
+
+---
+
+## Correções de Preview
+
+- [x] Verificar e corrigir problemas de visualização no preview
+- [x] Garantir que todas as telas estão renderizando corretamente
+- [x] Corrigir ícones da tab bar do módulo Construtora (NFs e Manual)
