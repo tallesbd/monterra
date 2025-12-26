@@ -454,3 +454,35 @@
 - [x] Verificar e corrigir problemas de visualização no preview
 - [x] Garantir que todas as telas estão renderizando corretamente
 - [x] Corrigir ícones da tab bar do módulo Construtora (NFs e Manual)
+
+
+---
+
+## Documentação e Apresentação
+
+- [x] Criar script de apresentação do ManualLuxo PWA
+- [x] Focar nos benefícios para Construtoras
+- [x] Focar nos benefícios para Proprietários
+
+
+## Site Institucional ManualLuxo
+
+- [x] Criar novo projeto web para site institucional
+- [x] Landing page com hero section e benefícios
+- [x] Seção de funcionalidades para construtoras
+- [x] Seção de funcionalidades para proprietários
+- [x] Casos de uso reais com resultados
+- [x] Página de planos e preços
+- [x] Formulário de contato e demonstração
+- [x] Design premium e responsivo
+- [x] Servidor HTTP para hospedar o site
+- [x] URL pública para acesso
+
+## Apresentação de Vendas em Slides
+
+- [x] Preparar conteúdo dos slides baseado no site (slides_content.md)
+- [x] Coletar imagens para ilustrações dos slides
+- [x] Criar slides de exemplo com design premium (cover + problem)
+- [ ] Gerar apresentação completa (recomenda-se usar PowerPoint/Google Slides)
+
+Nota: O site institucional completo (https://8082-...) e o script de apresentação (presentation_script.md) estão prontos para uso em demonstrações comerciais.

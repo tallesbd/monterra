@@ -1,0 +1,108 @@
+{
+  "project_info": {
+    "title": "ManualLuxo - Plataforma SaaS para Gestão de Imóveis de Luxo",
+    "created": 1766721190.6512282,
+    "last_updated": 1766721190.651229,
+    "total_slides": 12
+  },
+  "slides": {
+    "slide_01_cover": "edit_pending",
+    "slide_02_problem": "edit_pending",
+    "slide_03_solution": "edit_pending",
+    "slide_04_builder_benefits": "edit_pending",
+    "slide_05_owner_benefits": "edit_pending",
+    "slide_06_tech_features": "edit_pending",
+    "slide_07_cases": "edit_pending",
+    "slide_08_plans": "edit_pending",
+    "slide_09_market": "edit_pending",
+    "slide_10_roadmap": "edit_pending",
+    "slide_11_cta": "edit_pending",
+    "slide_12_closing": "edit_pending"
+  },
+  "outline": [
+    {
+      "id": "slide_01_cover",
+      "title": "ManualLuxo - Plataforma SaaS para Gestão de Imóveis de Luxo",
+      "summary": "Slide de abertura com logo, título principal e estatísticas de impacto (75% redução processos, 60% menos chamados AT, R$ 1,2M economia).",
+      "image_plan": "/home/ubuntu/manualluxo/assets/images/icon.png - The AI-generated image (1) is a professional, luxurious logo/icon that perfectly fits the cover slide for \"ManualLuxo\" and the theme of luxury management.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_02_problem",
+      "title": "O Problema do Mercado",
+      "summary": "Desafios críticos: perda de registros, disputas sobre garantias, patologias não documentadas, custos de litígios.",
+      "image_plan": "/home/ubuntu/upload/search_images/lpYC2DFkhKxU.jpg - The slide discusses problems in luxury real estate, particularly during construction. Image 5 shows a luxury home under construction, visually representing the environment where the problems occur.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_03_solution",
+      "title": "A Solução ManualLuxo",
+      "summary": "Plataforma integrada com 4 módulos (Construtora, Proprietário, Técnico AT, Síndico). PWA, offline-first, sincronização cloud.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_04_builder_benefits",
+      "title": "Benefícios para Construtoras",
+      "summary": "Rastreabilidade total, composição automática de manuais (economia de 120h), gestão de garantias (90% menos disputas), ROI em 3-6 meses.",
+      "image_plan": "/home/ubuntu/upload/search_images/4WHimXrTcHvw.jpg - The slide focuses on documentation, traceability, and compliance. Image 8 shows construction documents and blueprints, which visually represent the documentation aspect of the construction process.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_05_owner_benefits",
+      "title": "Benefícios para Proprietários",
+      "summary": "Manual dinâmico sempre atualizado, alertas de garantias, dossiê jurídico com blockchain + ICP-Brasil, valorização de 8% na revenda.",
+      "image_plan": "/home/ubuntu/upload/search_images/XoAptCpSJcpY.jpg - The slide discusses the automatic generation of personalized manuals. Image 7 shows a technical blueprint/drawing, which is the core input for generating the manuals.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_06_tech_features",
+      "title": "Funcionalidades Técnicas",
+      "summary": "PWA instalável, sincronização PostgreSQL, WhatsApp Business (98% abertura), dashboard analytics, modo offline.",
+      "image_plan": "/home/ubuntu/upload/search_images/JjMUTgPbJIb4.png - The slide is about managing warranties and eliminating disputes. Image 18 is explicitly titled \"Digital Warranty Management Solutions\" and visually represents the digital aspect of warranty tracking.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_07_cases",
+      "title": "Casos de Sucesso Reais",
+      "summary": "Três casos documentados: Construtora SP (75% menos processos), Condomínio RJ (60% menos chamados AT), Proprietário (R$ 38k recuperado).",
+      "image_plan": "/home/ubuntu/upload/search_images/Z1smbrFHHb4F.png - The slide is about the dynamic manual and documentation access for owners. Image 17 shows a mobile interface related to warranty management, which is a key part of the dynamic manual.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_08_plans",
+      "title": "Planos e Preços",
+      "summary": "Construtoras: R$ 2.500 a R$ 15.000/mês. Proprietários: R$ 49/mês. Condomínios: R$ 5/unidade. ROI em 3-6 meses.",
+      "image_plan": "/home/ubuntu/upload/search_images/0a91KWaL9vVc.png - The slide is about managing guarantees and alerts. Image 12 is a simple and organized warranty certificate template, visually reinforcing the concept of guarantees.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_09_market",
+      "title": "Mercado e Oportunidade",
+      "summary": "TAM de R$ 2,8 bilhões no Brasil. 15 mil construtoras, 2,3 milhões de unidades de alto padrão. Crescimento de 300% ao ano.",
+      "image_plan": "/home/ubuntu/upload/search_images/J2glmhTmrt0e.png - The slide focuses on the legal dossier, blockchain, and certified validity. Image 20 is from NIST and discusses how blockchain provides security and traceability, directly matching the content.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_10_roadmap",
+      "title": "Roadmap e Inovação",
+      "summary": "Próximos 12 meses: OCR para NFs, IA para reconhecimento de imagem, integração BIM/IFC, modo offline avançado.",
+      "image_plan": "/home/ubuntu/upload/search_images/OkyaJGhaWkEd.jpg - The slide is about the dashboard for property managers/condo management. Image 27 shows a modern luxury condominium building, providing a visual context for the management dashboard.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_11_cta",
+      "title": "Demonstração Personalizada",
+      "summary": "Agende demonstração, teste grátis de 30 dias, suporte dedicado. Economize R$ 230 mil/ano.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_12_closing",
+      "title": "Transforme a Gestão de Imóveis de Luxo",
+      "summary": "ManualLuxo: O futuro da gestão imobiliária já chegou. Contatos e informações para próximos passos.",
+      "image_plan": "",
+      "slide_template_key": ""
+    }
+  ]
+}
