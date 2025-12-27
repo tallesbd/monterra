@@ -581,3 +581,28 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Incluir registros A, CNAME e TXT
 - [x] Documentar verificação de domínio
 - [x] Criar checklist de validação
+
+
+---
+
+## Sprint v13.0 - Deploy Completo no Vercel
+
+### Deploy Realizado
+- [x] Instalar Vercel CLI
+- [x] Configurar autenticação com token
+- [x] Corrigir vercel.json para site estático
+- [x] Fazer deploy de produção
+- [x] Adicionar domínio manualdeluxe.com no Vercel
+- [x] Adicionar subdomínio www.manualdeluxe.com
+- [x] Testar URLs de produção
+- [x] Criar documentação de configuração DNS final
+
+### URLs Ativas
+- [x] https://manualdeluxe.vercel.app (landing page)
+- [x] https://manualdeluxe.vercel.app/privacy-policy (política)
+
+### Aguardando Configuração DNS
+- [ ] Configurar registros A no GoDaddy
+- [ ] Aguardar propagação DNS (1-48h)
+- [ ] Verificar ativação de SSL
+- [ ] Testar https://manualdeluxe.com
