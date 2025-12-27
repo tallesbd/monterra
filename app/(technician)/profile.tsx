@@ -1,4 +1,4 @@
-import { ScrollView, Text, View, TouchableOpacity, Platform, Alert } from "react-native";
+import { ScrollView, Text, View, TouchableOpacity, Platform, Alert, Linking } from "react-native";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 
@@ -227,6 +227,13 @@ export default function TechnicianProfileScreen() {
               onPress={() => {}}
             />
             <MenuItem
+              icon="shield.fill"
+              title="Política de Privacidade"
+              subtitle="Saiba como protegemos seus dados"
+              onPress={() => Linking.openURL("https://8082-i1o3rjmtahni1kytlfwz8-77406fa3.us2.manus.computer/privacy-policy.html")}
+              color={colors.primary}
+            />
+            <MenuItem
               icon="arrow.triangle.2.circlepath"
               title="Trocar Perfil"
               subtitle="Alternar para perfil de Proprietário"
@@ -246,7 +253,7 @@ export default function TechnicianProfileScreen() {
 
         {/* App Info */}
         <View className="items-center pb-8">
-          <Text className="text-xs text-muted">ManualLuxo AT v1.0</Text>
+          <Text className="text-xs text-muted">ManualLuxo AT v1.0.1</Text>
           <Text className="text-xs text-muted mt-1">ID: {TECHNICIAN_DATA.id}</Text>
         </View>
       </ScrollView>

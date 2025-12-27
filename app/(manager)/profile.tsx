@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Platform,
   Alert,
+  Linking,
 } from "react-native";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
@@ -89,6 +90,13 @@ export default function ManagerProfileScreen() {
     {
       title: "Suporte",
       items: [
+        {
+          icon: "shield.fill",
+          label: "Política de Privacidade",
+          route: "/privacy",
+          color: colors.primary,
+          action: () => Linking.openURL("https://8082-i1o3rjmtahni1kytlfwz8-77406fa3.us2.manus.computer/privacy-policy.html"),
+        },
         {
           icon: "questionmark.circle.fill",
           label: "Central de Ajuda",
@@ -173,7 +181,11 @@ export default function ManagerProfileScreen() {
                 key={item.label}
                 onPress={() => {
                   handleHaptic();
-                  router.push(item.route as any);
+                  if ((item as any).action) {
+                    (item as any).action();
+                  } else {
+                    router.push(item.route as any);
+                  }
                 }}
                 style={({ pressed }) => [
                   styles.menuItem,
@@ -209,7 +221,7 @@ export default function ManagerProfileScreen() {
 
         {/* App Version */}
         <Text style={[styles.version, { color: colors.muted }]}>
-          ManualLuxo v6.0 • Build 2024.01
+          ManualLuxo v1.0.1 • Build 2024.12
         </Text>
 
         <View style={{ height: 100 }} />

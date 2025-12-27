@@ -264,9 +264,14 @@ export default function ProfileScreen() {
         <View className="mx-6 mb-6">
           <Text className="text-lg font-semibold text-foreground mb-3">Mais Opções</Text>
           <View className="bg-surface rounded-xl px-4 border border-border">
-            {renderMenuRow("info.circle.fill", "Sobre o App", "Versão 1.0.0")}
+            {renderMenuRow("info.circle.fill", "Sobre o App", "Versão 1.0.1")}
             {renderMenuRow("doc.text.fill", "Termos de Uso")}
-            {renderMenuRow("shield.fill", "Política de Privacidade")}
+            {renderMenuRow(
+              "shield.fill",
+              "Política de Privacidade",
+              "Saiba como protegemos seus dados",
+              () => Linking.openURL("https://8082-i1o3rjmtahni1kytlfwz8-77406fa3.us2.manus.computer/privacy-policy.html")
+            )}
             {renderMenuRow("envelope.fill", "Suporte", "Fale conosco")}
           </View>
         </View>

@@ -528,3 +528,21 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Incrementar buildNumber no iOS (1 → 2)
 - [x] Incrementar version (1.0.0 → 1.0.1)
 - [x] Adicionar link da política de privacidade no app.config.ts (extra.privacyPolicyUrl)
+
+
+---
+
+## Sprint v11.0 - Link de Política de Privacidade e Domínio Personalizado
+
+### Link de Política de Privacidade no App
+- [x] Adicionar link de política de privacidade nas configurações do perfil de Proprietário
+- [x] Adicionar link de política de privacidade nas configurações do perfil de Técnico AT
+- [x] Adicionar link de política de privacidade nas configurações do perfil de Síndico
+- [x] Adicionar link de política de privacidade nas configurações do perfil de Construtora
+- [x] Criar tela de perfil para o módulo Construtora
+
+### Documentação de Domínio Personalizado
+- [x] Criar documentação para configuração de domínio personalizado
+- [x] Documentar passos para registro de domínio
+- [x] Documentar configuração de DNS
+- [x] Documentar hospedagem da política em servidor permanente
