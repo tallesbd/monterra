@@ -516,3 +516,15 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Testar módulo Construtora (Dashboard, Obras, Etapas, Garantias, NFs, Tab Bar)
 - [x] Validar todos os links e botões
 - [x] Garantir que todas as funcionalidades estão operacionais
+
+
+---
+
+## Correções para Publicação no Google Play Console
+
+- [x] Criar política de privacidade completa (obrigatória para permissão de câmera)
+- [x] Hospedar política de privacidade em URL pública (https://8082-.../privacy-policy.html)
+- [x] Incrementar versionCode no app.config.ts (1 → 2)
+- [x] Incrementar buildNumber no iOS (1 → 2)
+- [x] Incrementar version (1.0.0 → 1.0.1)
+- [x] Adicionar link da política de privacidade no app.config.ts (extra.privacyPolicyUrl)
