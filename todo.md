@@ -606,3 +606,14 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [ ] Aguardar propagação DNS (1-48h)
 - [ ] Verificar ativação de SSL
 - [ ] Testar https://manualdeluxe.com
+
+
+---
+
+## Sprint v13.1 - Atualização de Versão para Google Play Console
+
+### Correção de Versão
+- [x] Incrementar versionCode de 2 para 3 (Android)
+- [x] Incrementar buildNumber de "2" para "3" (iOS)
+- [x] Atualizar version para "1.0.2"
+- [x] Garantir compatibilidade com Google Play Console
