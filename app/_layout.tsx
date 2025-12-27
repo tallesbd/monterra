@@ -89,8 +89,11 @@ export default function RootLayout() {
               {/* Default to hiding native headers so raw route segments don't appear (e.g. "(tabs)", "products/[id]"). */}
               {/* If a screen needs the native header, explicitly enable it and set a human title via Stack.Screen options. */}
               <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen name="index" />
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="(technician)" />
+                <Stack.Screen name="(manager)" />
+                <Stack.Screen name="(builder)" />
                 <Stack.Screen name="select-profile" />
                 <Stack.Screen name="login" />
                 <Stack.Screen name="oauth/callback" />
@@ -112,6 +115,12 @@ export default function RootLayout() {
                 <Stack.Screen name="technician/checklist/start" />
                 <Stack.Screen name="technician/checklist/execute" />
                 <Stack.Screen name="technician/checklist/signature" />
+                <Stack.Screen name="technician/analytics" />
+                <Stack.Screen name="settings/certificates" />
+                <Stack.Screen name="settings/whatsapp" />
+                <Stack.Screen name="builder/new-phase" />
+                <Stack.Screen name="builder/new-warranty" />
+                <Stack.Screen name="builder/new-invoice" />
               </Stack>
               <StatusBar style="auto" />
             </UserProfileProvider>

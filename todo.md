@@ -486,3 +486,33 @@
 - [ ] Gerar apresentação completa (recomenda-se usar PowerPoint/Google Slides)
 
 Nota: O site institucional completo (https://8082-...) e o script de apresentação (presentation_script.md) estão prontos para uso em demonstrações comerciais.
+
+
+---
+
+## Verificação e Correção de Funcionalidades
+
+- [ ] Verificar sistema de autenticação OAuth
+- [ ] Corrigir fluxo de login e cadastro
+- [ ] Garantir navegação funcional para módulo Proprietário
+- [ ] Garantir navegação funcional para módulo Técnico AT
+- [ ] Garantir navegação funcional para módulo Síndico
+- [ ] Garantir navegação funcional para módulo Construtora
+- [ ] Testar todos os links e botões de navegação
+- [ ] Validar persistência de sessão entre módulos
+- [ ] Corrigir erros de autenticação no console
+
+
+---
+
+## Verificação e Correção de Funcionalidades (CONCLUÍDO)
+
+- [x] Criar tela inicial simplificada para acesso direto aos módulos
+- [x] Testar sistema de autenticação e login
+- [x] Verificar navegação entre módulos
+- [x] Testar módulo Proprietário (Dashboard, Métricas, Alertas, Ações, Tab Bar)
+- [x] Testar módulo Técnico AT (Dashboard, Tickets, Vistorias, Analytics, Tab Bar)
+- [x] Testar módulo Síndico (Dashboard Consolidado, Empreendimentos, KPIs, Tab Bar)
+- [x] Testar módulo Construtora (Dashboard, Obras, Etapas, Garantias, NFs, Tab Bar)
+- [x] Validar todos os links e botões
+- [x] Garantir que todas as funcionalidades estão operacionais
