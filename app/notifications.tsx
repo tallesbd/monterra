@@ -71,8 +71,8 @@ const DEMO_NOTIFICATIONS: Notification[] = [
   {
     id: "5",
     type: "info",
-    title: "Bem-vindo ao ManualLuxo",
-    message: "Obrigado por usar o ManualLuxo. Explore os manuais do seu imóvel.",
+    title: "Bem-vindo ao Manual Deluxe",
+    message: "Obrigado por usar o Manual Deluxe. Explore os manuais do seu imóvel.",
     date: "20 Dez",
     time: "11:00",
     read: true,

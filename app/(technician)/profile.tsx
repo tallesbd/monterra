@@ -230,7 +230,7 @@ export default function TechnicianProfileScreen() {
               icon="shield.fill"
               title="Política de Privacidade"
               subtitle="Saiba como protegemos seus dados"
-              onPress={() => Linking.openURL("https://8082-i1o3rjmtahni1kytlfwz8-77406fa3.us2.manus.computer/privacy-policy.html")}
+              onPress={() => Linking.openURL("https://manualdeluxe.com/privacy-policy")}
               color={colors.primary}
             />
             <MenuItem
@@ -253,7 +253,7 @@ export default function TechnicianProfileScreen() {
 
         {/* App Info */}
         <View className="items-center pb-8">
-          <Text className="text-xs text-muted">ManualLuxo AT v1.0.1</Text>
+          <Text className="text-xs text-muted">Manual Deluxe AT v1.0.1</Text>
           <Text className="text-xs text-muted mt-1">ID: {TECHNICIAN_DATA.id}</Text>
         </View>
       </ScrollView>

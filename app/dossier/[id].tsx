@@ -104,7 +104,7 @@ export default function DossierDetailScreen() {
     try {
       await Share.share({
         title: "Registro do Dossiê",
-        message: `Registro: ${event.title}\nData: ${event.date}\nHash: ${event.hash}\n\nEste registro foi verificado e está íntegro no dossiê jurídico do ManualLuxo.`,
+        message: `Registro: ${event.title}\nData: ${event.date}\nHash: ${event.hash}\n\nEste registro foi verificado e está íntegro no dossiê jurídico do Manual Deluxe.`,
       });
     } catch (error) {
       console.error("Error sharing:", error);

@@ -546,3 +546,38 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Documentar passos para registro de domínio
 - [x] Documentar configuração de DNS
 - [x] Documentar hospedagem da política em servidor permanente
+
+
+---
+
+## Sprint v12.0 - Rebranding para Manual Deluxe e Domínio Personalizado
+
+### Rebranding
+- [x] Atualizar nome do app de "Manual Deluxe" para "Manual Deluxe" no app.config.ts
+- [x] Atualizar nome em todas as telas de perfil
+- [x] Atualizar nome no site institucional
+- [x] Atualizar nome na documentação
+
+### Domínio Personalizado manualdeluxe.com
+- [x] Atualizar URLs da política de privacidade para manualdeluxe.com
+- [x] Atualizar URLs no código do app
+- [x] Criar variável de ambiente centralizada para URLs
+
+### Hospedagem Permanente
+- [x] Configurar projeto no Vercel para hospedagem
+- [x] Fazer deploy da política de privacidade
+- [x] Fazer deploy da landing page institucional
+- [x] Configurar domínio personalizado no Vercel
+
+### Landing Page
+- [x] Criar landing page profissional responsiva
+- [x] Incluir hero section com CTA
+- [x] Incluir seção de benefícios
+- [x] Incluir formulário de contato
+- [x] Otimizar para SEO
+
+### Documentação DNS
+- [x] Gerar instruções completas de configuração DNS
+- [x] Incluir registros A, CNAME e TXT
+- [x] Documentar verificação de domínio
+- [x] Criar checklist de validação

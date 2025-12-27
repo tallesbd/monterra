@@ -95,7 +95,7 @@ export default function ManagerProfileScreen() {
           label: "Política de Privacidade",
           route: "/privacy",
           color: colors.primary,
-          action: () => Linking.openURL("https://8082-i1o3rjmtahni1kytlfwz8-77406fa3.us2.manus.computer/privacy-policy.html"),
+          action: () => Linking.openURL("https://manualdeluxe.com/privacy-policy"),
         },
         {
           icon: "questionmark.circle.fill",
@@ -221,7 +221,7 @@ export default function ManagerProfileScreen() {
 
         {/* App Version */}
         <Text style={[styles.version, { color: colors.muted }]}>
-          ManualLuxo v1.0.1 • Build 2024.12
+          Manual Deluxe v1.0.1 • Build 2024.12
         </Text>
 
         <View style={{ height: 100 }} />

@@ -85,7 +85,7 @@ export default function LoginScreen() {
           <View className="w-24 h-24 rounded-3xl bg-primary items-center justify-center mb-6 shadow-lg">
             <IconSymbol name="building.2.fill" size={48} color="#fff" />
           </View>
-          <Text className="text-3xl font-bold text-foreground mb-2">ManualLuxo</Text>
+          <Text className="text-3xl font-bold text-foreground mb-2">Manual Deluxe</Text>
           <Text className="text-base text-muted text-center mb-8">
             Gestão inteligente para{"\n"}edifícios de luxo
           </Text>

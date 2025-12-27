@@ -5,7 +5,7 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 
 /**
- * Tela inicial do ManualLuxo
+ * Tela inicial do Manual Deluxe
  * Permite acesso direto a todos os módulos para demonstração
  */
 export default function IndexScreen() {
@@ -53,7 +53,7 @@ export default function IndexScreen() {
         <View className="flex-1 justify-center">
           {/* Header */}
           <View className="items-center mb-12">
-            <Text className="text-4xl font-bold text-foreground mb-2">ManualLuxo</Text>
+            <Text className="text-4xl font-bold text-foreground mb-2">Manual Deluxe</Text>
             <Text className="text-lg text-muted text-center">
               Plataforma Integrada para Gestão de Edifícios de Luxo
             </Text>
@@ -88,7 +88,7 @@ export default function IndexScreen() {
           {/* Footer */}
           <View className="mt-12 items-center">
             <Text className="text-sm text-muted text-center">
-              Selecione um módulo acima para começar a explorar o ManualLuxo
+              Selecione um módulo acima para começar a explorar o Manual Deluxe
             </Text>
           </View>
         </View>

@@ -193,7 +193,7 @@ export default function ReportsScreen() {
   };
 
   const getReportConfig = (): ReportConfig => ({
-    title: "ManualLuxo SaaS",
+    title: "Manual Deluxe SaaS",
     subtitle: "Sistema de Gestão de Edifícios de Luxo",
     property: "Edifício Grand Palais",
     dateRange: { start: "01 Dez 2025", end: "25 Dez 2025" },

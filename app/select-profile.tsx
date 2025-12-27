@@ -149,7 +149,7 @@ export default function SelectProfileScreen() {
               <View className="w-16 h-16 rounded-2xl bg-primary items-center justify-center mb-3">
                 <IconSymbol name="building.2.fill" size={32} color="#FFFFFF" />
               </View>
-              <Text className="text-xl font-bold text-foreground">ManualLuxo</Text>
+              <Text className="text-xl font-bold text-foreground">Manual Deluxe</Text>
               <TouchableOpacity
                 className="mt-2 px-4 py-2 rounded-full bg-primary"
                 onPress={() => {

@@ -270,7 +270,7 @@ export default function ProfileScreen() {
               "shield.fill",
               "Política de Privacidade",
               "Saiba como protegemos seus dados",
-              () => Linking.openURL("https://8082-i1o3rjmtahni1kytlfwz8-77406fa3.us2.manus.computer/privacy-policy.html")
+              () => Linking.openURL("https://manualdeluxe.com/privacy-policy")
             )}
             {renderMenuRow("envelope.fill", "Suporte", "Fale conosco")}
           </View>
