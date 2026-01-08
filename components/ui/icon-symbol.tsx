@@ -81,6 +81,9 @@ const MAPPING = {
   "person.2.fill": "people",
   "folder.fill": "folder",
   "doc.fill": "article",
+  "questionmark.circle": "help",
+  "lightbulb": "lightbulb",
+  "lightbulb.fill": "lightbulb",
   
   // Technician AT module icons
   "chart.bar.fill": "bar-chart",

@@ -668,7 +668,13 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Adicionar PLAN_DEFINITIONS com features detalhadas
 - [x] Criar router subscriptionsRouter com 10 endpoints
 - [ ] Adicionar middleware de verificação de plano
-- [ ] Criar página de escolha de planos
+- [x] Criar página de escolha de planos (/app/plans.tsx)
+- [x] Implementar toggle mensal/anual com cálculo de economia
+- [x] Adicionar banner Early Bird com contador de vagas
+- [x] Criar cards de planos com features e preços
+- [x] Adicionar badge "MAIS POPULAR" no plano Professional
+- [x] Implementar desconto visual (preço riscado + badge)
+- [x] Criar endpoint checkEarlyBird
 - [ ] Integrar com gateway de pagamento (Stripe/Mercado Pago)
 
 ### Dashboard Master
@@ -702,14 +708,14 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [ ] Criar tela de personalização
 
 ### Sistema de Ajuda Contextual
-- [ ] Criar componente HelpIcon reutilizável
-- [ ] Criar componente HelpTooltip
+- [x] Criar componente HelpIcon reutilizável
+- [x] Criar modal de ajuda com título, descrição e exemplos
+- [x] Adicionar ícones lightbulb e questionmark.circle
+- [x] Implementar estilo responsivo e acessível
 - [ ] Adicionar ajuda em todos os formulários
 - [ ] Criar textos de ajuda para cada campo
-- [ ] Adicionar exemplos práticos
 - [ ] Implementar modo "tour guiado"
 - [ ] Criar glossário de termos técnicos
-- [ ] Adicionar vídeos tutoriais (opcional)
 
 ### Onboarding e Trial
 - [ ] Criar tela de boas-vindas

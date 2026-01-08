@@ -41,6 +41,16 @@ export const appRouter = router({
         },
       };
     }),
+    checkEarlyBird: publicProcedure.query(async () => {
+      // TODO: Contar assinaturas ativas no banco
+      const activeSubscriptions = 3;
+      const isEarlyBird = activeSubscriptions < 10;
+      return {
+        isEarlyBird,
+        spotsRemaining: isEarlyBird ? 10 - activeSubscriptions : 0,
+        discount: isEarlyBird ? 30 : 0,
+      };
+    }),
   }),
   
   auth: router({
