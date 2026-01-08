@@ -57,13 +57,6 @@ export default function TechnicianTabLayout() {
         }}
       />
       <Tabs.Screen
-        name="import"
-        options={{
-          title: "Importar",
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="arrow.down.doc.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
         name="profile"
         options={{
           title: "Perfil",

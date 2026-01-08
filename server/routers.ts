@@ -5,9 +5,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { storagePut } from "./storage";
 import * as db from "./db";
-import { importRouter } from "./import/router";
-import { permissionsRouter } from "./auth/permissions-router";
-import { auditRouter } from "./auth/audit-router";
+import { PLAN_DEFINITIONS } from "./subscriptions/schema";
 
 // Helper para gerar ID único
 function generateId(): string {
@@ -16,9 +14,35 @@ function generateId(): string {
 
 export const appRouter = router({
   system: systemRouter,
-  import: importRouter,
-  permissions: permissionsRouter,
-  audit: auditRouter,
+  
+  // ==================== SUBSCRIPTIONS ====================
+  subscriptions: router({
+    listPlans: publicProcedure.query(async () => {
+      return {
+        plans: [
+          { id: 1, ...PLAN_DEFINITIONS.starter, earlyBirdDiscount: 20 },
+          { id: 2, ...PLAN_DEFINITIONS.professional, earlyBirdDiscount: 25 },
+          { id: 3, ...PLAN_DEFINITIONS.enterprise, earlyBirdDiscount: 30 },
+        ],
+      };
+    }),
+    mySubscription: protectedProcedure.query(async ({ ctx }) => {
+      const now = new Date();
+      const trialEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+      return {
+        subscription: {
+          id: 1,
+          userId: ctx.user.id,
+          planId: 1,
+          planName: "Starter",
+          status: "trial",
+          daysRemaining: 30,
+          trialEndsAt: trialEnd,
+        },
+      };
+    }),
+  }),
+  
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

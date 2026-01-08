@@ -656,415 +656,75 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 
 ---
 
-## Sprint v15.0 - Integração e Importação de Banco de Dados - Módulo AT
-
-### 📋 Fase 1: Planejamento e Análise de Dados
-
-#### 1.1 Mapeamento de Dados Existentes
-- [ ] Identificar fonte de dados atual (planilhas Excel, sistema legado, banco SQL)
-- [ ] Documentar estrutura de dados existente (campos, tipos, relacionamentos)
-- [ ] Mapear campos obrigatórios vs opcionais
-- [ ] Identificar dados duplicados ou inconsistentes
-- [ ] Criar dicionário de dados com glossário de termos
-
-#### 1.2 Definição de Modelo de Dados AT
-- [ ] Revisar schema do banco de dados (tabela `tickets`, `technicians`, `properties`)
-- [ ] Validar relacionamentos entre entidades (ticket → property → owner)
-- [ ] Definir campos customizáveis por cliente
-- [ ] Estabelecer regras de negócio (SLA, prioridades, status)
-- [ ] Documentar fluxo de estados do ticket (aberto → em andamento → concluído)
-
-#### 1.3 Análise de Volume e Performance
-- [ ] Estimar volume inicial de dados (quantidade de tickets históricos)
-- [ ] Definir estratégia de importação (batch, incremental, full load)
-- [ ] Planejar janela de manutenção para importação
-- [ ] Configurar índices de banco para otimização
-- [ ] Estabelecer limites de timeout e retry
-
----
-
-### 🔧 Fase 2: Desenvolvimento de Ferramentas de Importação
-
-#### 2.1 API de Importação em Massa
-- [ ] Criar endpoint `/api/import/tickets` (POST) para upload de CSV/Excel
-- [ ] Implementar parser de arquivos (suporte a CSV, XLSX, JSON)
-- [ ] Adicionar validação de schema com Zod
-- [ ] Implementar processamento em lote (batch de 100 registros)
-- [ ] Criar sistema de fila para importações grandes (>1000 registros)
-- [ ] Adicionar logs detalhados de progresso
-
-#### 2.2 Interface de Upload no Dashboard AT
-- [ ] Criar tela "Importar Dados" no módulo AT
-- [ ] Adicionar componente de drag-and-drop para upload de arquivo
-- [ ] Implementar preview dos dados antes da importação
-- [ ] Mostrar barra de progresso em tempo real
-- [ ] Exibir relatório de erros e sucessos após importação
-- [ ] Permitir download de template CSV/Excel
-
-#### 2.3 Validação e Transformação de Dados
-- [ ] Validar formato de CPF/CNPJ
-- [ ] Validar formato de telefone (normalizar para E.164)
-- [ ] Validar formato de email
-- [ ] Validar datas (converter para ISO 8601)
-- [ ] Normalizar endereços (CEP, estado, cidade)
-- [ ] Detectar e mesclar registros duplicados
-- [ ] Aplicar regras de negócio (status válidos, prioridades)
-
-#### 2.4 Tratamento de Erros e Rollback
-- [ ] Implementar transações de banco (all-or-nothing)
-- [ ] Criar sistema de rollback automático em caso de falha
-- [ ] Gerar relatório de erros com linha e campo específico
-- [ ] Permitir correção e reimportação de registros com erro
-- [ ] Criar backup automático antes de importação
-- [ ] Implementar modo "dry-run" (simulação sem salvar)
-
----
-
-### 🔄 Fase 3: Migração de Dados Legados
-
-#### 3.1 Extração de Dados do Sistema Antigo
-- [ ] Conectar ao banco de dados legado (MySQL, PostgreSQL, SQL Server)
-- [ ] Criar scripts SQL de extração por entidade
-- [ ] Exportar dados para formato intermediário (CSV/JSON)
-- [ ] Validar integridade dos dados exportados
-- [ ] Documentar mapeamento de campos antigos → novos
-
-#### 3.2 Transformação e Limpeza
-- [ ] Remover registros órfãos (tickets sem imóvel associado)
-- [ ] Normalizar valores de enumerações (status, prioridade, tipo)
-- [ ] Converter códigos legados para IDs do novo sistema
-- [ ] Preencher campos obrigatórios faltantes com valores padrão
-- [ ] Aplicar regras de negócio atualizadas
-
-#### 3.3 Carga Incremental
-- [ ] Implementar importação por lotes (1000 registros por vez)
-- [ ] Criar checkpoint de progresso (retomar em caso de falha)
-- [ ] Validar integridade referencial após cada lote
-- [ ] Gerar relatório de progresso em tempo real
-- [ ] Notificar administrador ao concluir
-
----
-
-### ✅ Fase 4: Validação e Testes
-
-#### 4.1 Testes Unitários
-- [ ] Testar parser de CSV com dados válidos
-- [ ] Testar parser com dados inválidos (campos faltando)
-- [ ] Testar validação de CPF/CNPJ
-- [ ] Testar validação de email e telefone
-- [ ] Testar detecção de duplicatas
-- [ ] Testar rollback em caso de erro
-
-#### 4.2 Testes de Integração
-- [ ] Testar importação de 10 tickets via API
-- [ ] Testar importação de 1000 tickets (performance)
-- [ ] Testar importação com relacionamentos (ticket → property → owner)
-- [ ] Testar importação incremental (adicionar novos sem duplicar)
-- [ ] Testar importação com erros parciais (alguns registros falham)
-
-#### 4.3 Testes de Aceitação
-- [ ] Importar dados reais de cliente piloto
-- [ ] Validar dados no dashboard AT (visualização correta)
-- [ ] Verificar filtros e buscas funcionando
-- [ ] Testar relatórios e estatísticas com dados importados
-- [ ] Coletar feedback do cliente piloto
-
-#### 4.4 Validação de Dados Importados
-- [ ] Verificar contagem de registros (origem vs destino)
-- [ ] Validar integridade referencial (foreign keys)
-- [ ] Verificar campos obrigatórios preenchidos
-- [ ] Validar datas e timestamps
-- [ ] Conferir cálculos agregados (total de tickets por status)
-
----
-
-### 📚 Fase 5: Documentação e Treinamento
-
-#### 5.1 Documentação Técnica
-- [ ] Criar guia de API de importação (endpoints, payloads)
-- [ ] Documentar schema de banco de dados AT
-- [ ] Criar diagrama ER (Entity-Relationship)
-- [ ] Documentar regras de validação e transformação
-- [ ] Criar troubleshooting guide para erros comuns
-
-#### 5.2 Documentação de Usuário
-- [ ] Criar manual de importação passo a passo
-- [ ] Gravar vídeo tutorial de importação via interface
-- [ ] Criar template de CSV/Excel com exemplos
-- [ ] Documentar formato de cada campo (tipo, tamanho, exemplo)
-- [ ] Criar FAQ de importação
-
-#### 5.3 Treinamento da Equipe
-- [ ] Treinar equipe de suporte em importação de dados
-- [ ] Treinar equipe de implantação em migração de clientes
-- [ ] Criar checklist de implantação para novos clientes
-- [ ] Documentar casos de uso comuns (migração, carga inicial, atualização)
-
----
-
-### 🚀 Fase 6: Implantação e Go-Live
-
-#### 6.1 Preparação de Ambiente
-- [ ] Configurar banco de dados de produção
-- [ ] Criar backup completo antes da importação
-- [ ] Configurar monitoramento de performance
-- [ ] Alocar recursos de servidor (CPU, memória, disco)
-- [ ] Configurar alertas de erro e falha
-
-#### 6.2 Importação Piloto
-- [ ] Selecionar cliente piloto (volume médio de dados)
-- [ ] Executar importação em ambiente de homologação
-- [ ] Validar dados importados com cliente
-- [ ] Coletar métricas de performance (tempo, taxa de erro)
-- [ ] Ajustar configurações baseado em feedback
-
-#### 6.3 Importação em Produção
-- [ ] Agendar janela de manutenção com cliente
-- [ ] Executar backup completo do banco
-- [ ] Executar importação em modo dry-run
-- [ ] Executar importação real
-- [ ] Validar dados importados
-- [ ] Notificar cliente de conclusão
-
-#### 6.4 Monitoramento Pós-Importação
-- [ ] Monitorar performance do banco (queries lentas)
-- [ ] Verificar logs de erro nas primeiras 24h
-- [ ] Coletar feedback de usuários AT
-- [ ] Ajustar índices de banco se necessário
-- [ ] Documentar lições aprendidas
-
----
-
-### 🔐 Fase 7: Segurança e Compliance
-
-#### 7.1 Proteção de Dados Sensíveis
-- [ ] Implementar criptografia de dados em trânsito (HTTPS)
-- [ ] Implementar criptografia de dados em repouso (AES-256)
-- [ ] Anonimizar dados de teste (LGPD compliance)
-- [ ] Implementar controle de acesso (RBAC)
-- [ ] Auditar logs de acesso a dados sensíveis
-
-#### 7.2 Conformidade LGPD
-- [ ] Obter consentimento para processamento de dados
-- [ ] Implementar direito de exclusão (right to be forgotten)
-- [ ] Implementar direito de portabilidade (exportar dados)
-- [ ] Documentar finalidade de cada campo de dados
-- [ ] Criar política de retenção de dados
-
-#### 7.3 Auditoria e Rastreabilidade
-- [ ] Registrar timestamp de cada importação
-- [ ] Registrar usuário responsável pela importação
-- [ ] Registrar origem dos dados (arquivo, sistema legado)
-- [ ] Criar trilha de auditoria de alterações
-- [ ] Implementar versionamento de registros
-
----
-
-### 📊 Fase 8: Otimização e Melhoria Contínua
-
-#### 8.1 Performance e Escalabilidade
-- [ ] Otimizar queries de importação (bulk insert)
-- [ ] Implementar cache de validações repetidas
-- [ ] Paralelizar processamento de lotes
-- [ ] Implementar compressão de arquivos grandes
-- [ ] Configurar auto-scaling de recursos
-
-#### 8.2 Automação
-- [ ] Criar job agendado para importação incremental
-- [ ] Implementar sincronização automática com sistemas externos
-- [ ] Criar webhook para notificar conclusão de importação
-- [ ] Implementar retry automático em caso de falha temporária
-- [ ] Criar dashboard de monitoramento de importações
-
-#### 8.3 Melhorias Futuras
-- [ ] Adicionar suporte a mais formatos (XML, Parquet)
-- [ ] Implementar importação via API REST de terceiros
-- [ ] Criar marketplace de integrações pré-configuradas
-- [ ] Implementar machine learning para detecção de anomalias
-- [ ] Adicionar suporte a importação de anexos (fotos, PDFs)
-
----
-
-### 📦 Entregáveis
-
-- [ ] API de importação documentada e testada
-- [ ] Interface de upload no dashboard AT
-- [ ] Template de CSV/Excel para importação
-- [ ] Documentação técnica completa
-- [ ] Manual de usuário com vídeo tutorial
-- [ ] Scripts de migração de dados legados
-- [ ] Relatório de validação de dados importados
-- [ ] Checklist de implantação para novos clientes
-
----
-
-### 🎯 Critérios de Sucesso
-
-- [ ] Importação de 10.000 tickets em menos de 5 minutos
-- [ ] Taxa de erro inferior a 1% (com relatório detalhado)
-- [ ] Rollback automático em caso de falha
-- [ ] Interface intuitiva (usuário não técnico consegue importar)
-- [ ] Documentação completa e atualizada
-- [ ] Zero downtime durante importação
-- [ ] Compliance 100% com LGPD
-- [ ] Feedback positivo de 90%+ dos clientes piloto
-
----
-
-### ⚡ Quick Wins (Prioridade Alta)
-
-1. **Template CSV/Excel** - Criar e disponibilizar para download (2h)
-2. **Endpoint de importação básico** - Aceitar CSV e salvar no banco (4h)
-3. **Validação de campos obrigatórios** - Retornar erros claros (2h)
-4. **Interface de upload simples** - Drag-and-drop + preview (4h)
-5. **Relatório de erros** - Mostrar linha e campo com problema (2h)
-
-**Total Quick Wins: 14 horas de desenvolvimento**
-
----
-
-### 📅 Cronograma Sugerido
-
-| Fase | Duração | Responsável |
-|------|---------|-------------|
-| Fase 1: Planejamento | 1 semana | Tech Lead + Product Owner |
-| Fase 2: Desenvolvimento | 2 semanas | Backend + Frontend Devs |
-| Fase 3: Migração | 1 semana | Data Engineer |
-| Fase 4: Testes | 1 semana | QA Team |
-| Fase 5: Documentação | 3 dias | Tech Writer |
-| Fase 6: Implantação Piloto | 1 semana | DevOps + Support |
-| Fase 7: Segurança | Paralelo | Security Team |
-| Fase 8: Otimização | Contínuo | Performance Team |
-
-**Total: 6-7 semanas para implantação completa**
-
----
-
-### 🛠️ Stack Tecnológico Recomendado
-
-**Backend:**
-- tRPC para API de importação
-- Zod para validação de schema
-- Papa Parse para parsing de CSV
-- ExcelJS para parsing de XLSX
-- BullMQ para fila de processamento
-- Drizzle ORM para transações de banco
-
-**Frontend:**
-- React Native Expo para interface mobile
-- react-dropzone para upload de arquivos
-- react-query para gerenciamento de estado
-- recharts para visualização de progresso
-
-**Infraestrutura:**
-- PostgreSQL com índices otimizados
-- Redis para cache e fila
-- S3 para armazenamento de arquivos temporários
-- CloudWatch para monitoramento
-
----
-
-### 📞 Contatos e Suporte
-
-**Equipe de Dados:**
-- Data Engineer: [nome@manualdeluxe.com]
-- Backend Lead: [nome@manualdeluxe.com]
-
-**Suporte Técnico:**
-- Email: suporte@manualdeluxe.com
-- Slack: #importacao-dados
-- Documentação: https://manualdeluxe.com/docs/importacao
-
-
----
-
-## Sprint v16.0 - Implementação de Sistema de Importação de Dados AT
-
-### API de Importação
-- [x] Criar schema Zod para validação de tickets
-- [x] Implementar endpoint POST /api/import/tickets
-- [x] Adicionar parser de CSV customizado
-- [x] Implementar validação de campos obrigatórios
-- [x] Adicionar processamento em lote (batch de 100)
-- [x] Implementar rollback automático em caso de erro
-- [x] Criar logs detalhados de importação
-
-### Templates de Importação
-- [x] Criar template CSV com exemplos
-- [x] Criar documentação detalhada (INSTRUCOES_IMPORTACAO.md)
-- [x] Adicionar 10 exemplos realistas no template
-- [x] Disponibilizar templates para download via API
-- [x] Criar endpoint tRPC getTemplate
-
-### Interface de Upload
-- [x] Criar tela "Importar Dados" no módulo AT
-- [x] Implementar seleção de arquivo (DocumentPicker)
-- [x] Adicionar preview de dados antes da importação
-- [x] Mostrar estatísticas de validação em tempo real
-- [x] Exibir relatório de erros e sucessos
-- [x] Permitir download de relatório de erros
-- [x] Adicionar modo dry-run (preview)
-
-### Testes
-- [x] Testar importação de CSV válido
-- [x] Testar importação com dados inválidos
-- [x] Testar processamento em lote
-- [x] Testar rollback em caso de erro
-- [x] Testar normalização de valores em português
-- [x] Testar geração de relatório de erros
-- [x] 11 testes automatizados passando
-
-
----
-
-## Sprint v17.0 - Sistema de Controle de Acesso e Melhorias de Importação
-
-### Sistema de Gestão de Usuários e Permissões
-- [x] Criar tabela users_roles (master, manager, technician, owner)
-- [x] Criar tabela managers_approval (gestores aprovados pelo master)
-- [x] Implementar middleware de autorização (masterOnly)
-- [x] Criar endpoint para listar gestores pendentes
-- [x] Criar endpoint para aprovar/rejeitar gestores
-- [x] Criar schemas Drizzle ORM para gestão
-- [x] Adicionar validação de permissões em rotas sensíveis
-- [ ] Criar interface de gestão de usuários para master
-
-### Log de Acesso e Auditoria
-- [x] Criar tabela access_logs (user_id, action, timestamp, ip, details)
-- [x] Implementar middleware de logging automático
-- [x] Registrar todas as ações de importação
-- [x] Registrar aprovações de gestores (trigger)
-- [x] Criar router de auditoria com filtros
-- [x] Implementar exportação de logs em CSV
-- [x] Adicionar estatísticas de auditoria
-- [ ] Criar dashboard de auditoria para master
-
-### Conexão com Banco de Dados Real
-- [x] Implementar inserção real no importRouter
-- [x] Adicionar logging de importações
-- [x] Integrar com db.createTicket
-- [x] Adicionar tratamento de erros por registro
-- [x] Converter prioridades para formato do banco
-- [ ] Atualizar schema do banco com tabela tickets (já existe)
-- [ ] Adicionar transação para rollback automático
-- [ ] Validar integridade referencial (property_id, technician_id)
+## Sprint v18.0 - Monetização, Personalização e Sistema de Ajuda
+
+### Sistema de Planos e Assinaturas
+- [x] Criar schema Drizzle para subscriptions, plans, payments, coupons
+- [x] Definir 3 planos: Starter (R$99/mês), Professional (R$299/mês), Enterprise (R$999/mês)
+- [x] Implementar lógica de trial de 30 dias
+- [x] Criar endpoint listPlans (público)
+- [x] Criar endpoint mySubscription (protegido)
+- [x] Implementar desconto early bird para 10 primeiros (20-30%)
+- [x] Adicionar PLAN_DEFINITIONS com features detalhadas
+- [x] Criar router subscriptionsRouter com 10 endpoints
+- [ ] Adicionar middleware de verificação de plano
+- [ ] Criar página de escolha de planos
+- [ ] Integrar com gateway de pagamento (Stripe/Mercado Pago)
+
+### Dashboard Master
+- [ ] Criar rota /app/(master)/_layout.tsx
+- [ ] Criar /app/(master)/dashboard.tsx
+- [ ] Listar gestores pendentes de aprovação
+- [ ] Adicionar botões aprovar/rejeitar
+- [ ] Mostrar estatísticas de auditoria
+- [ ] Criar gráficos de atividade (Chart.js)
+- [ ] Adicionar filtros por período
+- [ ] Implementar exportação de relatórios
 
 ### Histórico de Importações
-- [x] Criar tabela import_history
-- [x] Criar tabela import_errors
-- [x] Criar funções SQL (start_import, complete_import)
-- [x] Criar views para estatísticas
-- [ ] Registrar metadados de cada importação
-- [ ] Criar endpoint para listar histórico
-- [ ] Criar interface de consulta no dashboard AT
+- [ ] Criar endpoints de histórico no importRouter
+- [ ] Adicionar tab "Histórico" em import.tsx
+- [ ] Listar importações passadas com status
+- [ ] Mostrar detalhes (total, sucesso, erros)
+- [ ] Permitir download de arquivo original
+- [ ] Permitir download de relatório de erros
 - [ ] Adicionar filtros por data e status
-- [ ] Permitir download de arquivo original importado
+- [ ] Mostrar gráfico de evolução
 
-### Replicação para Outros Módulos
-- [ ] Criar schemas para Patologias
-- [ ] Criar schemas para As-Built
-- [ ] Criar schemas para Manutenções
-- [ ] Criar templates CSV para cada módulo
-- [ ] Criar routers de importação
-- [ ] Criar interfaces de importação
-- [ ] Adicionar testes para cada módulo
+### Personalização de Marca (Construtoras)
+- [ ] Criar tabela brand_customization
+- [ ] Permitir upload de logo personalizada
+- [ ] Permitir escolha de cores primária e secundária
+- [ ] Gerar paleta de cores automaticamente
+- [ ] Aplicar cores no theme.config.js dinamicamente
+- [ ] Criar preview em tempo real
+- [ ] Salvar configuração por organização
+- [ ] Criar tela de personalização
+
+### Sistema de Ajuda Contextual
+- [ ] Criar componente HelpIcon reutilizável
+- [ ] Criar componente HelpTooltip
+- [ ] Adicionar ajuda em todos os formulários
+- [ ] Criar textos de ajuda para cada campo
+- [ ] Adicionar exemplos práticos
+- [ ] Implementar modo "tour guiado"
+- [ ] Criar glossário de termos técnicos
+- [ ] Adicionar vídeos tutoriais (opcional)
+
+### Onboarding e Trial
+- [ ] Criar tela de boas-vindas
+- [ ] Criar wizard de configuração inicial
+- [ ] Solicitar dados da empresa
+- [ ] Oferecer escolha de plano
+- [ ] Ativar trial de 30 dias automaticamente
+- [ ] Enviar email de boas-vindas
+- [ ] Criar contador de dias restantes
+- [ ] Mostrar banner de upgrade antes do fim do trial
+
+### Aplicação de Schemas
+- [ ] Executar schema-users.sql no PostgreSQL
+- [ ] Executar schema-import-history.sql
+- [ ] Verificar criação de tabelas
+- [ ] Verificar criação de funções
+- [ ] Verificar criação de triggers
+- [ ] Testar inserção de dados
