@@ -1,7 +1,9 @@
 import { z } from "zod";
-import { publicProcedure, router } from "../_core/trpc";
+import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { validateCSV, separateResults, generateErrorCSV } from "./parser";
 import type { ImportResult } from "./schemas";
+import { logAccess, LogActions } from "../auth/logging-middleware";
+import * as db from "../db";
 
 /**
  * Router de importação de dados
@@ -41,7 +43,7 @@ export const importRouter = router({
    * Importação real de tickets
    * Salva os dados válidos no banco
    */
-  importTickets: publicProcedure
+  importTickets: protectedProcedure
     .input(
       z.object({
         csvContent: z.string().min(1, "Arquivo CSV vazio"),
@@ -72,6 +74,14 @@ export const importRouter = router({
         };
       }
 
+      // Registrar início da importação
+      await logAccess({
+        userId: ctx.user.id,
+        action: LogActions.IMPORT_START,
+        resource: "tickets",
+        details: { total: valid.length, dryRun: input.dryRun },
+      });
+
       // Importa em lotes de 100
       const BATCH_SIZE = 100;
       const successful: any[] = [];
@@ -83,14 +93,23 @@ export const importRouter = router({
         for (let i = 0; i < valid.length; i += BATCH_SIZE) {
           const batch = valid.slice(i, i + BATCH_SIZE);
 
-          // TODO: Implementar inserção no banco
-          // Por enquanto, simula sucesso
+          // Inserir no banco de dados
           for (const item of batch) {
             try {
-              // Aqui seria: await ctx.db.insert(tickets).values(item.data)
+              // Criar ticket no banco
+              const ticketId = await db.createTicket({
+                title: item.data.title,
+                description: item.data.description || "",
+                category: item.data.category,
+                priority: item.data.priority.toLowerCase() as "low" | "medium" | "high" | "urgent",
+                userId: ctx.user.id,
+                syncedAt: new Date(),
+              });
+
               successful.push({
                 line: item.line,
                 data: item.data,
+                ticketId,
               });
             } catch (error: any) {
               errors.push({
@@ -115,8 +134,29 @@ export const importRouter = router({
           },
         };
 
+        // Registrar sucesso
+        await logAccess({
+          userId: ctx.user.id,
+          action: LogActions.IMPORT_SUCCESS,
+          resource: "tickets",
+          details: {
+            total: result.total,
+            success: result.success,
+            errors: result.errors,
+            duration_ms: result.duration_ms,
+          },
+        });
+
         return result;
       } catch (error: any) {
+        // Registrar falha
+        await logAccess({
+          userId: ctx.user.id,
+          action: LogActions.IMPORT_FAIL,
+          resource: "tickets",
+          details: { error: error.message },
+        });
+
         // Rollback em caso de erro crítico
         throw new Error(`Erro crítico na importação: ${error.message}`);
       }

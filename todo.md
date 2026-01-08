@@ -1013,3 +1013,58 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Testar normalização de valores em português
 - [x] Testar geração de relatório de erros
 - [x] 11 testes automatizados passando
+
+
+---
+
+## Sprint v17.0 - Sistema de Controle de Acesso e Melhorias de Importação
+
+### Sistema de Gestão de Usuários e Permissões
+- [x] Criar tabela users_roles (master, manager, technician, owner)
+- [x] Criar tabela managers_approval (gestores aprovados pelo master)
+- [x] Implementar middleware de autorização (masterOnly)
+- [x] Criar endpoint para listar gestores pendentes
+- [x] Criar endpoint para aprovar/rejeitar gestores
+- [x] Criar schemas Drizzle ORM para gestão
+- [x] Adicionar validação de permissões em rotas sensíveis
+- [ ] Criar interface de gestão de usuários para master
+
+### Log de Acesso e Auditoria
+- [x] Criar tabela access_logs (user_id, action, timestamp, ip, details)
+- [x] Implementar middleware de logging automático
+- [x] Registrar todas as ações de importação
+- [x] Registrar aprovações de gestores (trigger)
+- [x] Criar router de auditoria com filtros
+- [x] Implementar exportação de logs em CSV
+- [x] Adicionar estatísticas de auditoria
+- [ ] Criar dashboard de auditoria para master
+
+### Conexão com Banco de Dados Real
+- [x] Implementar inserção real no importRouter
+- [x] Adicionar logging de importações
+- [x] Integrar com db.createTicket
+- [x] Adicionar tratamento de erros por registro
+- [x] Converter prioridades para formato do banco
+- [ ] Atualizar schema do banco com tabela tickets (já existe)
+- [ ] Adicionar transação para rollback automático
+- [ ] Validar integridade referencial (property_id, technician_id)
+
+### Histórico de Importações
+- [x] Criar tabela import_history
+- [x] Criar tabela import_errors
+- [x] Criar funções SQL (start_import, complete_import)
+- [x] Criar views para estatísticas
+- [ ] Registrar metadados de cada importação
+- [ ] Criar endpoint para listar histórico
+- [ ] Criar interface de consulta no dashboard AT
+- [ ] Adicionar filtros por data e status
+- [ ] Permitir download de arquivo original importado
+
+### Replicação para Outros Módulos
+- [ ] Criar schemas para Patologias
+- [ ] Criar schemas para As-Built
+- [ ] Criar schemas para Manutenções
+- [ ] Criar templates CSV para cada módulo
+- [ ] Criar routers de importação
+- [ ] Criar interfaces de importação
+- [ ] Adicionar testes para cada módulo
