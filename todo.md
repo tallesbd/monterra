@@ -734,3 +734,66 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [ ] Verificar criação de funções
 - [ ] Verificar criação de triggers
 - [ ] Testar inserção de dados
+
+
+---
+
+## Sprint v19.0 - Funcionalidades Completas (Concluído)
+
+### Dashboard Master ✅
+- [x] Criar rota /app/(master)/_layout.tsx
+- [x] Criar /app/(master)/index.tsx (dashboard com estatísticas)
+- [x] Criar /app/(master)/users.tsx (gestão de usuários)
+- [x] Criar /app/(master)/audit.tsx (logs de auditoria)
+- [x] Criar /app/(master)/settings.tsx (configurações do sistema)
+- [x] Exibir estatísticas de usuários ativos, construtoras, tickets, receita
+- [x] Listar gestores pendentes de aprovação com botões aprovar/rejeitar
+- [x] Logs de auditoria com filtros por categoria
+- [x] Exportação de relatórios CSV
+
+### Personalização de Marca (Construtoras) ✅
+- [x] Criar schema Drizzle brand_customization
+- [x] Criar tela /app/(builder)/branding.tsx
+- [x] Upload de logo personalizada (expo-image-picker)
+- [x] Seletor de cores primária, secundária e acento
+- [x] 6 presets de cores prontos
+- [x] Seletor de fontes (10 opções Google Fonts)
+- [x] Preview em tempo real
+- [x] Campos de informações da empresa (nome, slogan)
+
+### Sistema de Ajuda Contextual ✅
+- [x] Criar constantes HELP_TEXTS em /constants/help-texts.ts
+- [x] Textos de ajuda para: tickets, imóveis, patologias, manutenções, importação, usuários, assinaturas
+- [x] Criar componentes FormField, FormTextArea, FormSelect em /components/FormField.tsx
+- [x] Integração automática do HelpIcon em todos os campos
+- [x] Exemplos práticos em português para cada campo
+
+### Onboarding Wizard ✅
+- [x] Criar tela /app/onboarding.tsx
+- [x] 4 passos animados (Boas-vindas, Chamados, Vistorias, Começar)
+- [x] Progress bar animada com Reanimated
+- [x] Dots de navegação interativos
+- [x] Botão "Pular" para usuários experientes
+- [x] Redirecionamento para tela de planos
+
+### Middleware de Verificação de Planos ✅
+- [x] Criar /server/middleware/plan-guard.ts
+- [x] Definir PLAN_FEATURES para starter, professional, enterprise
+- [x] Middleware hasFeature() para verificar acesso a features
+- [x] Middleware requireFeature() para proteger rotas
+- [x] Middleware requirePlanLimit() para verificar limites
+- [x] Funções isTrialActive() e getTrialDaysRemaining()
+- [x] Função getPlanInfo() com labels de features
+
+### Arquivos Criados:
+- /server/branding/schema.ts
+- /app/(builder)/branding.tsx
+- /app/(master)/_layout.tsx
+- /app/(master)/index.tsx
+- /app/(master)/users.tsx
+- /app/(master)/audit.tsx
+- /app/(master)/settings.tsx
+- /constants/help-texts.ts
+- /components/FormField.tsx
+- /app/onboarding.tsx
+- /server/middleware/plan-guard.ts
