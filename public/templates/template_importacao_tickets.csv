@@ -1,0 +1,11 @@
+title,description,status,priority,category,property_unit,technician_email,created_at,scheduled_at
+Vazamento no banheiro,Torneira da pia pingando constantemente causando desperdício de água,OPEN,HIGH,Hidráulica,1504,joao.silva@at.com,2024-12-27T10:00:00Z,2024-12-28T14:00:00Z
+Ar-condicionado com defeito,Equipamento não liga após queda de energia. Possível problema no disjuntor,IN_PROGRESS,MEDIUM,Climatização,1505,maria.oliveira@at.com,2024-12-26T14:30:00Z,2024-12-27T10:00:00Z
+Pintura descascando,Parede da sala de estar com pintura descascando devido à umidade,OPEN,LOW,Pintura,1506,,2024-12-25T09:00:00Z,
+Porta com problema na fechadura,Fechadura da porta principal travando. Precisa de lubrificação ou troca,OPEN,MEDIUM,Serralheria,1507,carlos.santos@at.com,2024-12-24T16:00:00Z,2024-12-29T09:00:00Z
+Infiltração no teto,Mancha de umidade no teto do quarto. Possível vazamento do apartamento acima,OPEN,URGENT,Hidráulica,1508,joao.silva@at.com,2024-12-27T08:00:00Z,2024-12-27T15:00:00Z
+Lâmpada queimada,Lâmpada do corredor queimada. Necessita substituição,RESOLVED,LOW,Elétrica,1509,ana.costa@at.com,2024-12-20T11:00:00Z,2024-12-21T10:00:00Z
+Tomada com defeito,Tomada da cozinha não está funcionando. Possível problema na fiação,OPEN,HIGH,Elétrica,1510,pedro.alves@at.com,2024-12-26T13:00:00Z,2024-12-28T08:00:00Z
+Piso solto,Cerâmica do banheiro solta. Risco de acidente,OPEN,MEDIUM,Revestimento,1511,,2024-12-25T15:00:00Z,
+Janela emperrada,Janela da sala não abre completamente. Trilho desalinhado,IN_PROGRESS,LOW,Esquadria,1512,lucas.ferreira@at.com,2024-12-23T10:00:00Z,2024-12-27T14:00:00Z
+Vazamento no box,Box do banheiro com vazamento. Necessita troca de vedação,OPEN,MEDIUM,Hidráulica,1513,joao.silva@at.com,2024-12-27T12:00:00Z,2024-12-29T10:00:00Z

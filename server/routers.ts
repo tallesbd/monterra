@@ -5,6 +5,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { storagePut } from "./storage";
 import * as db from "./db";
+import { importRouter } from "./import/router";
 
 // Helper para gerar ID único
 function generateId(): string {
@@ -13,6 +14,7 @@ function generateId(): string {
 
 export const appRouter = router({
   system: systemRouter,
+  import: importRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

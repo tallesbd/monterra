@@ -36,6 +36,7 @@ const MAPPING = {
   "paperplane.fill": "send",
   "square.and.arrow.up": "share",
   "arrow.down.circle.fill": "download",
+  "arrow.down.doc.fill": "file-download",
   "checkmark.circle.fill": "check-circle",
   "exclamationmark.triangle.fill": "warning",
   "exclamationmark.circle.fill": "error",

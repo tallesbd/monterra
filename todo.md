@@ -974,3 +974,42 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - Email: suporte@manualdeluxe.com
 - Slack: #importacao-dados
 - Documentação: https://manualdeluxe.com/docs/importacao
+
+
+---
+
+## Sprint v16.0 - Implementação de Sistema de Importação de Dados AT
+
+### API de Importação
+- [x] Criar schema Zod para validação de tickets
+- [x] Implementar endpoint POST /api/import/tickets
+- [x] Adicionar parser de CSV customizado
+- [x] Implementar validação de campos obrigatórios
+- [x] Adicionar processamento em lote (batch de 100)
+- [x] Implementar rollback automático em caso de erro
+- [x] Criar logs detalhados de importação
+
+### Templates de Importação
+- [x] Criar template CSV com exemplos
+- [x] Criar documentação detalhada (INSTRUCOES_IMPORTACAO.md)
+- [x] Adicionar 10 exemplos realistas no template
+- [x] Disponibilizar templates para download via API
+- [x] Criar endpoint tRPC getTemplate
+
+### Interface de Upload
+- [x] Criar tela "Importar Dados" no módulo AT
+- [x] Implementar seleção de arquivo (DocumentPicker)
+- [x] Adicionar preview de dados antes da importação
+- [x] Mostrar estatísticas de validação em tempo real
+- [x] Exibir relatório de erros e sucessos
+- [x] Permitir download de relatório de erros
+- [x] Adicionar modo dry-run (preview)
+
+### Testes
+- [x] Testar importação de CSV válido
+- [x] Testar importação com dados inválidos
+- [x] Testar processamento em lote
+- [x] Testar rollback em caso de erro
+- [x] Testar normalização de valores em português
+- [x] Testar geração de relatório de erros
+- [x] 11 testes automatizados passando
