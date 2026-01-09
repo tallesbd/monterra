@@ -797,3 +797,25 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - /components/FormField.tsx
 - /app/onboarding.tsx
 - /server/middleware/plan-guard.ts
+
+
+---
+
+## Sprint v19.1 - Atualização de Versão para Google Play Console
+
+### Correção de Versão
+- [x] Incrementar versionCode de 3 para 4 (Android)
+- [x] Incrementar buildNumber de "3" para "4" (iOS)
+- [x] Atualizar version para "1.0.3"
+- [x] Garantir compatibilidade com Google Play Console
+
+### Atualização de Pacotes
+- [x] Verificar pacotes desatualizados (pnpm outdated)
+- [x] Atualizar Expo 54.0.29 → 54.0.31
+- [x] Atualizar expo-router 6.0.19 → 6.0.21
+- [x] Atualizar @trpc/* 11.7.2 → 11.8.1
+- [x] Atualizar react-native-reanimated 4.1.6 → 4.2.1
+- [x] Atualizar react-native-screens 4.16.0 → 4.19.0
+- [x] Atualizar zod 4.2.1 → 4.3.5
+- [x] Atualizar jose 6.1.0 → 6.1.3
+- [x] Total: 81 pacotes atualizados
