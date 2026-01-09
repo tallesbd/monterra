@@ -819,3 +819,15 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Atualizar zod 4.2.1 → 4.3.5
 - [x] Atualizar jose 6.1.0 → 6.1.3
 - [x] Total: 81 pacotes atualizados
+
+
+---
+
+## Sprint v19.2 - Roteiro de Testes em Dispositivo Real
+
+### Documentação de Testes
+- [x] Criar roteiro de testes detalhado (17 seções, 80+ casos de teste)
+- [x] Incluir casos de teste para todos os módulos (Proprietário, Técnico AT, Síndico, Construtora, Master)
+- [x] Adicionar checklist de validação (150+ critérios de aceitação)
+- [x] Documentar cenários de erro (tratamento de erros, casos de borda)
+- [x] Criar template de relatório de bugs (formato markdown com severidade, passos, ambiente)
