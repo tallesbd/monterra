@@ -831,3 +831,18 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Adicionar checklist de validação (150+ critérios de aceitação)
 - [x] Documentar cenários de erro (tratamento de erros, casos de borda)
 - [x] Criar template de relatório de bugs (formato markdown com severidade, passos, ambiente)
+
+
+---
+
+## Sprint v19.3 - Correção de VersionCode para Google Play Console
+
+### Problema
+- Google Play Console rejeitando versionCode 3 (mensagem: "O código de versão 3 já foi usado. Tente outro.")
+- Necessário incrementar para versionCode 5 para evitar conflitos
+
+### Solução
+- [x] Incrementar versionCode de 4 para 5 (Android)
+- [x] Incrementar buildNumber de "4" para "5" (iOS)
+- [x] Atualizar version para "1.0.4"
+- [x] Garantir aceitação no Google Play Console
