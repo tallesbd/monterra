@@ -25,7 +25,7 @@ const env = {
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "1.0.4",
+  version: "1.1.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: env.scheme,
@@ -34,10 +34,10 @@ const config: ExpoConfig = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: env.iosBundleId,
-    buildNumber: "5",
+    buildNumber: "10019",
   },
   android: {
-    versionCode: 5,
+    versionCode: 10019,
     adaptiveIcon: {
       backgroundColor: "#1E3A5F",
       foregroundImage: "./assets/images/android-icon-foreground.png",

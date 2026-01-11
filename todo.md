@@ -846,3 +846,20 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Incrementar buildNumber de "4" para "5" (iOS)
 - [x] Atualizar version para "1.0.4"
 - [x] Garantir aceitação no Google Play Console
+
+
+---
+
+## Sprint v19.4 - CORREÇÃO CRÍTICA: VersionCode Bloqueado por APK Existente
+
+### Problema Identificado
+- Google Play Console rejeitando upload com erro: "Este APK não será veiculado aos usuários, porque ele está completamente oculto por um ou mais APKs com códigos de versão superiores"
+- Existe um APK com versionCode 10018 já publicado no console
+- VersionCode atual (5) é menor que 10018, causando bloqueio total
+
+### Solução Urgente
+- [x] Incrementar versionCode de 5 para 10019 (maior que APK existente)
+- [x] Incrementar buildNumber de "5" para "10019" (iOS)
+- [x] Atualizar version para "1.1.0" (major update)
+- [x] Garantir que aplicação fique funcional e visível no Play Console
+- [x] Código de versão agora superior ao APK bloqueador (10019 > 10018)
