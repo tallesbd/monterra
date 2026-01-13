@@ -110,6 +110,9 @@ const config: ExpoConfig = {
   extra: {
     privacyPolicyUrl: "https://manualdeluxe.com/privacy-policy",
     websiteUrl: "https://manualdeluxe.com",
+    eas: {
+      projectId: "5ff02a82-43ed-4983-abb5-e58f6c998cb7",
+    },
   },
 };
 

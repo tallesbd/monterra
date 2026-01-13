@@ -863,3 +863,32 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Atualizar version para "1.1.0" (major update)
 - [x] Garantir que aplicação fique funcional e visível no Play Console
 - [x] Código de versão agora superior ao APK bloqueador (10019 > 10018)
+
+
+---
+
+## Sprint v19.5 - Build Final para Google Play Console
+
+### Geração de Build AAB
+- [ ] Verificar configuração EAS Build
+- [ ] Verificar credenciais Expo/EAS
+- [ ] Gerar build AAB com versionCode 10019
+- [ ] Fazer upload para Google Play Console
+- [ ] Publicar em faixa de teste interno
+
+
+---
+
+## Sprint v19.5 - Build de Produção
+
+### Build de Produção
+- [x] Instalar EAS CLI
+- [x] Autenticar com token Expo (@manualdeluxe)
+- [x] Criar projeto EAS (5ff02a82-43ed-4983-abb5-e58f6c998cb7)
+- [x] Configurar eas.json com perfis de build
+- [x] Gerar Keystore Android (manualdeluxe.keystore)
+- [x] Configurar credentials.json para build local
+- [x] Criar guia completo de build (docs/BUILD_PRODUCAO.md)
+- [ ] Gerar build AAB para produção (requer Android SDK ou EAS Cloud)
+- [ ] Fazer upload para Google Play Console
+- [ ] Verificar aceitação do versionCode 10019
