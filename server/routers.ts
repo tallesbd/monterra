@@ -728,6 +728,468 @@ export const appRouter = router({
         };
       }),
   }),
+
+  // ==================== BUILDERS (CONSTRUTORAS) ====================
+  builders: router({
+    list: protectedProcedure.query(async () => {
+      return db.getAllBuilders();
+    }),
+
+    getById: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .query(({ input }) => {
+        return db.getBuilderById(input.id);
+      }),
+
+    getByCode: publicProcedure
+      .input(z.object({ code: z.string() }))
+      .query(({ input }) => {
+        return db.getBuilderByCode(input.code);
+      }),
+
+    create: protectedProcedure
+      .input(z.object({
+        code: z.string().min(3).max(50),
+        name: z.string().min(1).max(255),
+        cnpj: z.string().optional(),
+        email: z.string().email().optional(),
+        phone: z.string().optional(),
+        address: z.string().optional(),
+        city: z.string().optional(),
+        state: z.string().max(2).optional(),
+        logoUrl: z.string().optional(),
+        primaryColor: z.string().optional(),
+        secondaryColor: z.string().optional(),
+        plan: z.enum(["starter", "professional", "enterprise"]).default("professional"),
+        maxDevelopments: z.number().default(5),
+        maxUnits: z.number().default(100),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const id = await db.createBuilder(input);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          action: "builder.create",
+          entityType: "builder",
+          entityId: id,
+          newValues: input,
+        });
+        return { id };
+      }),
+
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string().min(1).max(255).optional(),
+        cnpj: z.string().optional(),
+        email: z.string().email().optional(),
+        phone: z.string().optional(),
+        address: z.string().optional(),
+        city: z.string().optional(),
+        state: z.string().max(2).optional(),
+        logoUrl: z.string().optional(),
+        primaryColor: z.string().optional(),
+        secondaryColor: z.string().optional(),
+        status: z.enum(["active", "inactive", "trial", "suspended"]).optional(),
+        plan: z.enum(["starter", "professional", "enterprise"]).optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { id, ...data } = input;
+        await db.updateBuilder(id, data);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          action: "builder.update",
+          entityType: "builder",
+          entityId: id,
+          newValues: data,
+        });
+        return { success: true };
+      }),
+
+    getStats: protectedProcedure
+      .input(z.object({ builderId: z.number() }))
+      .query(({ input }) => {
+        return db.getBuilderStats(input.builderId);
+      }),
+  }),
+
+  // ==================== DEVELOPMENTS (EMPREENDIMENTOS) ====================
+  developments: router({
+    listByBuilder: protectedProcedure
+      .input(z.object({ builderId: z.number() }))
+      .query(({ input }) => {
+        return db.getDevelopmentsByBuilder(input.builderId);
+      }),
+
+    getById: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .query(({ input }) => {
+        return db.getDevelopmentById(input.id);
+      }),
+
+    create: protectedProcedure
+      .input(z.object({
+        builderId: z.number(),
+        name: z.string().min(1).max(255),
+        code: z.string().optional(),
+        address: z.string().optional(),
+        city: z.string().optional(),
+        state: z.string().max(2).optional(),
+        zipCode: z.string().optional(),
+        type: z.enum(["residential", "commercial", "mixed", "industrial"]).default("residential"),
+        totalUnits: z.number().default(0),
+        totalBlocks: z.number().default(1),
+        deliveryDate: z.date().optional(),
+        warrantyEndDate: z.date().optional(),
+        status: z.enum(["planning", "construction", "delivered", "warranty", "post_warranty"]).default("construction"),
+        description: z.string().optional(),
+        imageUrl: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const id = await db.createDevelopment(input);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: input.builderId,
+          action: "development.create",
+          entityType: "development",
+          entityId: id,
+          newValues: input,
+        });
+        return { id };
+      }),
+
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string().min(1).max(255).optional(),
+        code: z.string().optional(),
+        address: z.string().optional(),
+        city: z.string().optional(),
+        state: z.string().max(2).optional(),
+        zipCode: z.string().optional(),
+        type: z.enum(["residential", "commercial", "mixed", "industrial"]).optional(),
+        totalUnits: z.number().optional(),
+        totalBlocks: z.number().optional(),
+        deliveryDate: z.date().optional(),
+        warrantyEndDate: z.date().optional(),
+        status: z.enum(["planning", "construction", "delivered", "warranty", "post_warranty"]).optional(),
+        description: z.string().optional(),
+        imageUrl: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { id, ...data } = input;
+        const dev = await db.getDevelopmentById(id);
+        await db.updateDevelopment(id, data);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: dev?.builderId,
+          action: "development.update",
+          entityType: "development",
+          entityId: id,
+          newValues: data,
+        });
+        return { success: true };
+      }),
+
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        const dev = await db.getDevelopmentById(input.id);
+        await db.deleteDevelopment(input.id);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: dev?.builderId,
+          action: "development.delete",
+          entityType: "development",
+          entityId: input.id,
+        });
+        return { success: true };
+      }),
+  }),
+
+  // ==================== UNITS (UNIDADES) ====================
+  units: router({
+    listByDevelopment: protectedProcedure
+      .input(z.object({ developmentId: z.number() }))
+      .query(({ input }) => {
+        return db.getUnitsByDevelopment(input.developmentId);
+      }),
+
+    getById: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .query(({ input }) => {
+        return db.getUnitById(input.id);
+      }),
+
+    create: protectedProcedure
+      .input(z.object({
+        developmentId: z.number(),
+        number: z.string().min(1).max(50),
+        block: z.string().optional(),
+        floor: z.number().optional(),
+        type: z.enum(["apartment", "house", "studio", "penthouse", "commercial", "parking"]).default("apartment"),
+        area: z.number().optional(),
+        bedrooms: z.number().optional(),
+        bathrooms: z.number().optional(),
+        parkingSpaces: z.number().optional(),
+        ownerName: z.string().optional(),
+        ownerEmail: z.string().email().optional(),
+        ownerPhone: z.string().optional(),
+        ownerCpf: z.string().optional(),
+        deliveryDate: z.date().optional(),
+        warrantyEndDate: z.date().optional(),
+        status: z.enum(["available", "sold", "delivered", "occupied"]).default("available"),
+        notes: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { area, ...rest } = input;
+        const unitData = { ...rest, area: area?.toString() };
+        const id = await db.createUnit(unitData);
+        const dev = await db.getDevelopmentById(input.developmentId);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: dev?.builderId,
+          action: "unit.create",
+          entityType: "unit",
+          entityId: id,
+          newValues: input,
+        });
+        return { id };
+      }),
+
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        number: z.string().min(1).max(50).optional(),
+        block: z.string().optional(),
+        floor: z.number().optional(),
+        type: z.enum(["apartment", "house", "studio", "penthouse", "commercial", "parking"]).optional(),
+        area: z.number().optional(),
+        bedrooms: z.number().optional(),
+        bathrooms: z.number().optional(),
+        parkingSpaces: z.number().optional(),
+        ownerId: z.number().optional(),
+        ownerName: z.string().optional(),
+        ownerEmail: z.string().email().optional(),
+        ownerPhone: z.string().optional(),
+        ownerCpf: z.string().optional(),
+        deliveryDate: z.date().optional(),
+        warrantyEndDate: z.date().optional(),
+        status: z.enum(["available", "sold", "delivered", "occupied"]).optional(),
+        notes: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { id, area, ...rest } = input;
+        const data = { ...rest, area: area?.toString() };
+        const unit = await db.getUnitById(id);
+        const dev = unit ? await db.getDevelopmentById(unit.developmentId) : null;
+        await db.updateUnit(id, data);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: dev?.builderId,
+          action: "unit.update",
+          entityType: "unit",
+          entityId: id,
+          newValues: data,
+        });
+        return { success: true };
+      }),
+
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        const unit = await db.getUnitById(input.id);
+        const dev = unit ? await db.getDevelopmentById(unit.developmentId) : null;
+        await db.deleteUnit(input.id);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: dev?.builderId,
+          action: "unit.delete",
+          entityType: "unit",
+          entityId: input.id,
+        });
+        return { success: true };
+      }),
+
+    bulkCreate: protectedProcedure
+      .input(z.object({
+        developmentId: z.number(),
+        units: z.array(z.object({
+          number: z.string(),
+          block: z.string().optional(),
+          floor: z.number().optional(),
+          type: z.enum(["apartment", "house", "studio", "penthouse", "commercial", "parking"]).default("apartment"),
+          area: z.number().optional(),
+          bedrooms: z.number().optional(),
+          bathrooms: z.number().optional(),
+        })),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const unitsData = input.units.map(u => ({
+          ...u,
+          developmentId: input.developmentId,
+          area: u.area?.toString(),
+        }));
+        await db.bulkCreateUnits(unitsData);
+        const dev = await db.getDevelopmentById(input.developmentId);
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: dev?.builderId,
+          action: "unit.bulk_create",
+          entityType: "unit",
+          newValues: { count: input.units.length, developmentId: input.developmentId },
+        });
+        return { success: true, count: input.units.length };
+      }),
+  }),
+
+  // ==================== ACCESS REQUESTS (SOLICITAÇÕES DE ACESSO) ====================
+  accessRequests: router({
+    listByBuilder: protectedProcedure
+      .input(z.object({ builderId: z.number(), status: z.string().optional() }))
+      .query(({ input }) => {
+        return db.getAccessRequestsByBuilder(input.builderId, input.status);
+      }),
+
+    create: publicProcedure
+      .input(z.object({
+        builderCode: z.string(),
+        developmentId: z.number().optional(),
+        unitNumber: z.string().optional(),
+        fullName: z.string().min(1).max(255),
+        email: z.string().email(),
+        cpf: z.string().min(11).max(14),
+        phone: z.string().optional(),
+        requestedRole: z.enum(["owner", "tenant", "manager", "technician"]).default("owner"),
+      }))
+      .mutation(async ({ input }) => {
+        const builder = await db.getBuilderByCode(input.builderCode);
+        if (!builder) {
+          throw new Error("Código de construtora inválido");
+        }
+        
+        const id = await db.createAccessRequest({
+          builderId: builder.id,
+          developmentId: input.developmentId,
+          unitNumber: input.unitNumber,
+          fullName: input.fullName,
+          email: input.email.toLowerCase(),
+          cpf: input.cpf.replace(/\D/g, ""),
+          phone: input.phone,
+          requestedRole: input.requestedRole,
+        });
+        
+        await db.createAuditLog({
+          builderId: builder.id,
+          action: "access_request.create",
+          entityType: "access_request",
+          entityId: id,
+          newValues: { fullName: input.fullName, email: input.email },
+        });
+        
+        return { id, builderName: builder.name };
+      }),
+
+    approve: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        const request = await db.getAccessRequestById(input.id);
+        if (!request) throw new Error("Solicitação não encontrada");
+        
+        await db.updateAccessRequest(input.id, {
+          status: "approved",
+          reviewedBy: ctx.user.id,
+          reviewedAt: new Date(),
+        });
+        
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: request.builderId,
+          action: "access_request.approve",
+          entityType: "access_request",
+          entityId: input.id,
+        });
+        
+        return { success: true };
+      }),
+
+    reject: protectedProcedure
+      .input(z.object({ id: z.number(), reason: z.string().optional() }))
+      .mutation(async ({ ctx, input }) => {
+        const request = await db.getAccessRequestById(input.id);
+        if (!request) throw new Error("Solicitação não encontrada");
+        
+        await db.updateAccessRequest(input.id, {
+          status: "rejected",
+          reviewedBy: ctx.user.id,
+          reviewedAt: new Date(),
+          rejectionReason: input.reason,
+        });
+        
+        await db.createAuditLog({
+          userId: ctx.user.id,
+          builderId: request.builderId,
+          action: "access_request.reject",
+          entityType: "access_request",
+          entityId: input.id,
+          newValues: { reason: input.reason },
+        });
+        
+        return { success: true };
+      }),
+  }),
+
+  // ==================== AUDIT LOGS ====================
+  auditLogs: router({
+    listByBuilder: protectedProcedure
+      .input(z.object({ builderId: z.number(), limit: z.number().default(100) }))
+      .query(({ input }) => {
+        return db.getAuditLogsByBuilder(input.builderId, input.limit);
+      }),
+  }),
+
+  // ==================== ADMIN / SEED ====================
+  admin: router({
+    seedTerrazzas: protectedProcedure.mutation(async ({ ctx }) => {
+      const builderId = await db.seedTerrazzasBuilder();
+      
+      // Associar usuário atual como developer
+      const existingBuilderUser = await db.getBuilderUserByUserId(ctx.user.id, builderId);
+      if (!existingBuilderUser) {
+        await db.createBuilderUser({
+          userId: ctx.user.id,
+          builderId,
+          role: "developer",
+          permissions: ["all"],
+          isActive: true,
+        });
+      }
+      
+      return { success: true, builderId };
+    }),
+
+    getBuilderForUser: protectedProcedure.query(async ({ ctx }) => {
+      // Buscar construtora associada ao usuário
+      const db_instance = await db.getDb();
+      if (!db_instance) return null;
+      
+      const { builderUsers, builders } = await import("../drizzle/schema");
+      const { eq } = await import("drizzle-orm");
+      
+      const builderUser = await db_instance.select()
+        .from(builderUsers)
+        .where(eq(builderUsers.userId, ctx.user.id))
+        .limit(1);
+      
+      if (builderUser.length === 0) return null;
+      
+      const builder = await db_instance.select()
+        .from(builders)
+        .where(eq(builders.id, builderUser[0].builderId))
+        .limit(1);
+      
+      return builder.length > 0 ? { ...builder[0], userRole: builderUser[0].role } : null;
+    }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

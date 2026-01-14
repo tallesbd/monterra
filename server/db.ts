@@ -540,3 +540,297 @@ export async function getTicketsByMonth(userId: number, year: number) {
   
   return monthlyData;
 }
+
+
+// ==================== BUILDERS (CONSTRUTORAS) ====================
+import {
+  builders,
+  developments,
+  units,
+  accessRequests,
+  builderUsers,
+  auditLogs,
+  userSessions,
+  systemSettings,
+  InsertBuilder,
+  InsertDevelopment,
+  InsertUnit,
+  InsertAccessRequest,
+  InsertBuilderUser,
+  InsertAuditLog,
+  InsertUserSession,
+  InsertSystemSetting,
+} from "../drizzle/schema";
+
+export async function getAllBuilders() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(builders).orderBy(desc(builders.createdAt));
+}
+
+export async function getBuilderById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(builders).where(eq(builders.id, id));
+  return result[0] || null;
+}
+
+export async function getBuilderByCode(code: string) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(builders).where(eq(builders.code, code.toUpperCase()));
+  return result[0] || null;
+}
+
+export async function createBuilder(data: InsertBuilder) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(builders).values({
+    ...data,
+    code: data.code.toUpperCase(),
+  });
+  return result[0].insertId;
+}
+
+export async function updateBuilder(id: number, data: Partial<InsertBuilder>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(builders).set({ ...data, updatedAt: new Date() }).where(eq(builders.id, id));
+}
+
+export async function deleteBuilder(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(builders).where(eq(builders.id, id));
+}
+
+// ==================== DEVELOPMENTS (EMPREENDIMENTOS) ====================
+
+export async function getDevelopmentsByBuilder(builderId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(developments).where(eq(developments.builderId, builderId)).orderBy(desc(developments.createdAt));
+}
+
+export async function getDevelopmentById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(developments).where(eq(developments.id, id));
+  return result[0] || null;
+}
+
+export async function createDevelopment(data: InsertDevelopment) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(developments).values(data);
+  return result[0].insertId;
+}
+
+export async function updateDevelopment(id: number, data: Partial<InsertDevelopment>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(developments).set({ ...data, updatedAt: new Date() }).where(eq(developments.id, id));
+}
+
+export async function deleteDevelopment(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(developments).where(eq(developments.id, id));
+}
+
+// ==================== UNITS (UNIDADES) ====================
+
+export async function getUnitsByDevelopment(developmentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(units).where(eq(units.developmentId, developmentId)).orderBy(units.number);
+}
+
+export async function getUnitById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(units).where(eq(units.id, id));
+  return result[0] || null;
+}
+
+export async function createUnit(data: InsertUnit) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(units).values(data);
+  return result[0].insertId;
+}
+
+export async function updateUnit(id: number, data: Partial<InsertUnit>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(units).set({ ...data, updatedAt: new Date() }).where(eq(units.id, id));
+}
+
+export async function deleteUnit(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(units).where(eq(units.id, id));
+}
+
+export async function bulkCreateUnits(dataArray: InsertUnit[]) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  if (dataArray.length === 0) return [];
+  const result = await db.insert(units).values(dataArray);
+  return result;
+}
+
+// ==================== ACCESS REQUESTS (SOLICITAÇÕES DE ACESSO) ====================
+
+export async function getAccessRequestsByBuilder(builderId: number, status?: string) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  if (status) {
+    return db.select().from(accessRequests)
+      .where(and(eq(accessRequests.builderId, builderId), eq(accessRequests.status, status as any)))
+      .orderBy(desc(accessRequests.createdAt));
+  }
+  return db.select().from(accessRequests).where(eq(accessRequests.builderId, builderId)).orderBy(desc(accessRequests.createdAt));
+}
+
+export async function getAccessRequestById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(accessRequests).where(eq(accessRequests.id, id));
+  return result[0] || null;
+}
+
+export async function createAccessRequest(data: InsertAccessRequest) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(accessRequests).values(data);
+  return result[0].insertId;
+}
+
+export async function updateAccessRequest(id: number, data: Partial<InsertAccessRequest>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(accessRequests).set({ ...data, updatedAt: new Date() }).where(eq(accessRequests.id, id));
+}
+
+// ==================== BUILDER USERS (USUÁRIOS DE CONSTRUTORA) ====================
+
+export async function getBuilderUsersByBuilder(builderId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(builderUsers).where(eq(builderUsers.builderId, builderId)).orderBy(desc(builderUsers.createdAt));
+}
+
+export async function getBuilderUserByUserId(userId: number, builderId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(builderUsers)
+    .where(and(eq(builderUsers.userId, userId), eq(builderUsers.builderId, builderId)));
+  return result[0] || null;
+}
+
+export async function createBuilderUser(data: InsertBuilderUser) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(builderUsers).values(data);
+  return result[0].insertId;
+}
+
+export async function updateBuilderUser(id: number, data: Partial<InsertBuilderUser>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(builderUsers).set({ ...data, updatedAt: new Date() }).where(eq(builderUsers.id, id));
+}
+
+// ==================== AUDIT LOGS (LOGS DE AUDITORIA) ====================
+
+export async function getAuditLogsByBuilder(builderId: number, limit: number = 100) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(auditLogs)
+    .where(eq(auditLogs.builderId, builderId))
+    .orderBy(desc(auditLogs.createdAt))
+    .limit(limit);
+}
+
+export async function createAuditLog(data: InsertAuditLog) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(auditLogs).values(data);
+  return result[0].insertId;
+}
+
+// ==================== STATISTICS ====================
+
+export async function getBuilderStats(builderId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const devs = await db.select().from(developments).where(eq(developments.builderId, builderId));
+  const devIds = devs.map(d => d.id);
+  
+  let totalUnits = 0;
+  let occupiedUnits = 0;
+  
+  for (const devId of devIds) {
+    const devUnits = await db.select().from(units).where(eq(units.developmentId, devId));
+    totalUnits += devUnits.length;
+    occupiedUnits += devUnits.filter(u => u.status === "occupied").length;
+  }
+  
+  const pendingRequests = await db.select().from(accessRequests)
+    .where(and(eq(accessRequests.builderId, builderId), eq(accessRequests.status, "pending")));
+  
+  const builderUsersList = await db.select().from(builderUsers).where(eq(builderUsers.builderId, builderId));
+  
+  return {
+    totalDevelopments: devs.length,
+    totalUnits,
+    occupiedUnits,
+    pendingRequests: pendingRequests.length,
+    totalUsers: builderUsersList.length,
+  };
+}
+
+// ==================== SEED DATA ====================
+
+export async function seedTerrazzasBuilder() {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // Verificar se já existe
+  const existing = await getBuilderByCode("TERRAZZAS-2026");
+  if (existing) {
+    return existing.id;
+  }
+  
+  // Criar Construtora Terrazzas
+  const builderId = await createBuilder({
+    code: "TERRAZZAS-2026",
+    name: "Construtora Terrazzas",
+    email: "contato@terrazzas.com.br",
+    status: "active",
+    plan: "enterprise",
+    maxDevelopments: 50,
+    maxUnits: 1000,
+  });
+  
+  // Criar log de auditoria
+  await createAuditLog({
+    builderId,
+    action: "builder.created",
+    entityType: "builder",
+    entityId: builderId,
+    newValues: { code: "TERRAZZAS-2026", name: "Construtora Terrazzas" },
+  });
+  
+  return builderId;
+}
+
+export async function getUserByEmail(email: string) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(users).where(eq(users.email, email.toLowerCase()));
+  return result[0] || null;
+}

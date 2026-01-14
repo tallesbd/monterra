@@ -1082,3 +1082,45 @@ Criar sistema de login completo com múltiplas opções de acesso e integração
 - [ ] Rate limiting para tentativas de login
 - [ ] Validação de email
 - [x] Bloqueio após 5 tentativas falhas
+
+---
+
+## Sprint v22.0 - Integração Web Desktop e Backend Completo (13/01/2026)
+
+### Objetivo
+Integrar sistema com domínio manualdeluxe.com, criar interface web para desktop e preparar backend para receber cadastros
+
+### Acesso Master Construtora Terrazzas
+- [x] Criar credenciais master: talles.afonso@terrazzas.com.br
+- [x] Configurar role "developer" com permissões totais
+- [x] Adicionar Construtora Terrazzas ao banco de dados
+- [x] Gerar código de acesso TERRAZZAS-2026
+
+### Schemas de Banco de Dados
+- [x] Criar tabela builders (construtoras)
+- [x] Criar tabela developments (empreendimentos)
+- [x] Criar tabela units (unidades)
+- [x] Criar tabela access_requests (solicitações de acesso)
+- [x] Criar tabela audit_logs (logs de auditoria)
+- [x] Executar migrations
+
+### Rotas tRPC Backend
+- [x] CRUD de construtoras (builders)
+- [x] CRUD de empreendimentos (developments)
+- [x] CRUD de unidades (units)
+- [x] CRUD de usuários e permissões
+- [x] Gestão de solicitações de acesso
+- [x] Logs de auditoria
+
+### Interface Web Desktop
+- [x] Layout responsivo para desktop (1280px+)
+- [x] Dashboard administrativo completo
+- [x] Gestão de construtoras e empreendimentos
+- [x] Gestão de usuários e permissões
+- [ ] Visualização de tickets e manutenções
+- [ ] Relatórios e exportações
+
+### Integração Domínio
+- [ ] Configurar CORS para manualdeluxe.com
+- [ ] Preparar deploy para Vercel
+- [ ] Documentar configuração DNS

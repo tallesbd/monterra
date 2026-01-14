@@ -11,14 +11,31 @@ import { useColors } from "@/hooks/use-colors";
 import { useAuth } from "@/hooks/use-auth";
 import { getLoginUrl } from "@/constants/oauth";
 
-// Credenciais ADM para construtora piloto (primeira implantação)
-const ADM_CREDENTIALS = {
-  email: "admin@manualdeluxe.com",
-  password: "ManualDeluxe@2026!",
-  role: "admin",
-  name: "Administrador Manual Deluxe",
-  builderId: "PILOTO-001",
-};
+// Credenciais Master para implantação
+const MASTER_CREDENTIALS = [
+  {
+    email: "admin@manualdeluxe.com",
+    password: "ManualDeluxe@2026!",
+    role: "developer",
+    name: "Administrador Manual Deluxe",
+    builderCode: "PILOTO-001",
+  },
+  {
+    email: "talles.afonso@terrazzas.com.br",
+    password: "Terrazzas@2026!",
+    role: "developer",
+    name: "Talles Afonso - Terrazzas",
+    builderCode: "TERRAZZAS-2026",
+  },
+];
+
+// Função para validar credenciais master
+function validateMasterCredentials(email: string, password: string) {
+  const credential = MASTER_CREDENTIALS.find(
+    (c) => c.email.toLowerCase() === email.toLowerCase() && c.password === password
+  );
+  return credential || null;
+}
 
 export default function LoginScreen() {
   const colors = useColors();
@@ -94,18 +111,16 @@ export default function LoginScreen() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      // Verificar credenciais ADM
-      if (
-        email.toLowerCase() === ADM_CREDENTIALS.email.toLowerCase() &&
-        password === ADM_CREDENTIALS.password
-      ) {
+      // Verificar credenciais Master
+      const credential = validateMasterCredentials(email, password);
+      if (credential) {
         await SecureStore.setItemAsync(
           "user_session",
           JSON.stringify({
-            email: ADM_CREDENTIALS.email,
-            name: ADM_CREDENTIALS.name,
-            role: ADM_CREDENTIALS.role,
-            builderId: ADM_CREDENTIALS.builderId,
+            email: credential.email,
+            name: credential.name,
+            role: credential.role,
+            builderCode: credential.builderCode,
             loginAt: new Date().toISOString(),
           })
         );
@@ -264,14 +279,19 @@ export default function LoginScreen() {
                   )}
                 </TouchableOpacity>
 
-                {/* Credenciais ADM (desenvolvimento) */}
+                {/* Credenciais Master (desenvolvimento) */}
                 {__DEV__ && (
                   <View className="mt-4 p-3 bg-warning/10 rounded-lg border border-warning/30">
-                    <Text className="text-warning font-bold text-xs mb-1">
-                      🔐 Credenciais ADM (Dev)
+                    <Text className="text-warning font-bold text-xs mb-2">
+                      🔐 Credenciais Master (Dev)
                     </Text>
-                    <Text className="text-muted text-xs">Email: {ADM_CREDENTIALS.email}</Text>
-                    <Text className="text-muted text-xs">Senha: {ADM_CREDENTIALS.password}</Text>
+                    {MASTER_CREDENTIALS.map((cred, idx) => (
+                      <View key={idx} className="mb-2">
+                        <Text className="text-muted text-xs font-semibold">{cred.builderCode}:</Text>
+                        <Text className="text-muted text-xs">Email: {cred.email}</Text>
+                        <Text className="text-muted text-xs">Senha: {cred.password}</Text>
+                      </View>
+                    ))}
                   </View>
                 )}
               </View>
