@@ -989,3 +989,16 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - Total de testes passando: 269
 - Total de testes ignorados: 1
 - Cobertura: Tickets, Patologias, As-Built, Manutenções, Checklists, Usuários, Importação, Formulários
+
+
+---
+
+## Sprint v20.1 - Correção do Ícone AT
+
+### Problema Identificado
+- Ícone do Técnico AT não exibe silhueta de pessoa claramente
+
+### Solução
+- [x] Gerar novo ícone com silhueta de pessoa bem definida (técnico de macacão com chave inglesa)
+- [x] Aplicar ícone no módulo Técnico AT (icon-at.png, icon-technician.png)
+- [x] Verificar exibição correta no aplicativo
