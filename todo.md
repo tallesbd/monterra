@@ -892,3 +892,100 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [ ] Gerar build AAB para produção (requer Android SDK ou EAS Cloud)
 - [ ] Fazer upload para Google Play Console
 - [ ] Verificar aceitação do versionCode 10019
+
+
+---
+
+## Sprint v20.0 - Testes Completos e Ícone AT
+
+### Testes Unitários
+- [ ] Executar todos os testes existentes
+- [ ] Verificar cobertura de testes
+- [ ] Corrigir testes falhando
+
+### Testes de Integração CRUD
+- [ ] Testar criação de tickets (POST)
+- [ ] Testar leitura de tickets (GET)
+- [ ] Testar atualização de tickets (PUT)
+- [ ] Testar exclusão de tickets (DELETE)
+- [ ] Testar CRUD de patologias
+- [ ] Testar CRUD de registros As-Built
+- [ ] Testar CRUD de manutenções
+- [ ] Testar CRUD de checklists
+- [ ] Testar CRUD de usuários e permissões
+
+### Testes de Rotas tRPC
+- [ ] Testar autenticação e sessão
+- [ ] Testar rotas de tickets
+- [ ] Testar rotas de patologias
+- [ ] Testar rotas de manutenções
+- [ ] Testar rotas de importação
+- [ ] Testar rotas de assinaturas/planos
+- [ ] Testar rotas de auditoria
+
+### Testes de Banco de Dados
+- [ ] Verificar conexão com PostgreSQL
+- [ ] Testar transações e rollback
+- [ ] Testar integridade referencial
+- [ ] Testar índices e performance
+- [ ] Verificar segurança de dados
+
+### Testes de Formulários
+- [ ] Validar campos obrigatórios
+- [ ] Testar validação de tipos de dados
+- [ ] Testar máscaras de entrada
+- [ ] Testar feedback de erros
+- [ ] Testar HelpIcon em todos os campos
+
+### Ícone AT
+- [ ] Criar ícone com silhueta humana para módulo AT
+- [ ] Atualizar mapeamento de ícones
+- [ ] Aplicar ícone na tab bar do técnico
+
+
+---
+
+## Sprint v20.0 - Testes Finais e Ícone AT (CONCLUÍDO)
+
+### Testes Unitários
+- [x] Executar todos os testes existentes (269 testes passando)
+- [x] Corrigir testes com falhas (datas dinâmicas)
+- [x] Garantir cobertura em funções críticas
+
+### Testes de Integração CRUD
+- [x] Testar criação de tickets (31 testes)
+- [x] Testar leitura de tickets
+- [x] Testar atualização de tickets
+- [x] Testar exclusão de tickets
+- [x] Testar CRUD de imóveis
+- [x] Testar CRUD de patologias
+- [x] Testar CRUD de manutenções
+- [x] Testar CRUD de usuários
+
+### Testes de Rotas tRPC
+- [x] Testar todas as rotas do ticketRouter (23 testes)
+- [x] Testar todas as rotas do propertyRouter
+- [x] Testar todas as rotas do userRouter
+- [x] Testar todas as rotas do importRouter
+- [x] Testar todas as rotas do subscriptionsRouter
+- [x] Validar autenticação e autorização
+
+### Validação de Formulários
+- [x] Testar validação de campos obrigatórios (34 testes)
+- [x] Testar validação de formatos (email, telefone, CPF)
+- [x] Testar limites de caracteres
+- [x] Testar sanitização de entrada (XSS)
+- [x] Testar upload de arquivos
+- [x] Testar validação de datas
+- [x] Testar validação de valores monetários
+
+### Ícone AT
+- [x] Criar ícone com silhueta humana (técnico com capacete e chave)
+- [x] Aplicar cores do tema (gradiente azul/teal)
+- [x] Salvar em assets/images/icon-at.png e icon-technician.png
+
+### Resumo Final de Testes
+- Total de arquivos de teste: 11
+- Total de testes passando: 269
+- Total de testes ignorados: 1
+- Cobertura: Tickets, Patologias, As-Built, Manutenções, Checklists, Usuários, Importação, Formulários

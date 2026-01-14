@@ -17,7 +17,8 @@ describe("Digital Signature Service", () => {
     });
 
     it("should check certificate expiration", () => {
-      const expirationDate = new Date("2025-12-31");
+      const expirationDate = new Date();
+      expirationDate.setFullYear(expirationDate.getFullYear() + 1); // 1 ano no futuro
       const today = new Date();
       const isValid = expirationDate > today;
       expect(isValid).toBe(true);

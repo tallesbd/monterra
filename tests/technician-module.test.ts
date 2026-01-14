@@ -249,8 +249,10 @@ describe("Maintenance System", () => {
       return scheduledDate < new Date();
     };
 
-    const pastDate = new Date("2025-12-01");
-    const futureDate = new Date("2025-12-31");
+    const pastDate = new Date();
+    pastDate.setDate(pastDate.getDate() - 30); // 30 dias atrás
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 30); // 30 dias no futuro
 
     expect(isOverdue(pastDate, "scheduled")).toBe(true);
     expect(isOverdue(futureDate, "scheduled")).toBe(false);
