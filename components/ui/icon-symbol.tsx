@@ -133,6 +133,12 @@ const MAPPING = {
   "newspaper.fill": "article",
   "doc.richtext.fill": "auto-stories",
   "rectangle.stack.fill": "layers",
+  
+  // Admin & Access icons
+  "person.badge.plus": "person-add",
+  "square.and.arrow.down.fill": "download",
+  "gearshape.fill": "settings",
+  "line.3.horizontal.decrease": "filter-list",
 } as Record<string, ComponentProps<typeof MaterialIcons>["name"]>;
 
 /**

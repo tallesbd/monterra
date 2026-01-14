@@ -1018,3 +1018,67 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Importar icon-at.png com require()
 - [x] Adicionar flag useImage para módulo technician
 - [x] Verificar exibição correta no aplicativo (ícone com silhueta de técnico visível)
+
+---
+
+## Sprint v20.3 - Configuração DNS GoDaddy (13/01/2026)
+
+### Objetivo
+Configurar registros DNS no GoDaddy para ativar o domínio manualdeluxe.com
+
+### Tarefas
+- [ ] Acessar GoDaddy e fazer login
+- [ ] Navegar até gerenciamento de DNS do domínio manualdeluxe.com
+- [ ] Adicionar registro A: @ → 76.76.21.21 (Vercel)
+- [ ] Adicionar registro A: www → 76.76.21.21 (Vercel)
+- [ ] Verificar se registros foram salvos corretamente
+- [ ] Aguardar propagação DNS (15min-48h)
+
+---
+
+## Sprint v21.0 - Sistema de Login e Acesso (13/01/2026)
+
+### Objetivo
+Criar sistema de login completo com múltiplas opções de acesso e integração com importação de dados
+
+### Tela de Login Principal
+- [x] Criar tela de login com design premium
+- [x] Campo de email e senha
+- [x] Botão "Entrar"
+- [x] Link "Esqueci minha senha"
+- [x] Separador visual "ou"
+- [x] Botão "Solicitar Acesso" (para proprietários de construtoras parceiras)
+- [x] Botão "Adquirir Plano" (para novas construtoras)
+- [x] Logo e branding Manual Deluxe
+
+### Fluxo de Solicitação de Acesso (Proprietários)
+- [x] Tela de solicitação com campos: nome, email, CPF, telefone
+- [x] Campo para código da construtora/empreendimento
+- [x] Campo para número da unidade
+- [x] Validação de código de construtora existente
+- [x] Envio de solicitação para aprovação do gestor
+- [x] Tela de confirmação "Solicitação enviada"
+- [ ] Email de notificação para gestor da construtora
+
+### Sistema ADM para Construtora Piloto
+- [x] Criar credenciais ADM fixas para primeira implantação
+- [x] Dashboard ADM com visão completa
+- [x] Gestão de usuários e aprovações
+- [x] Acesso a logs de auditoria
+- [x] Configuração de empreendimentos
+- [x] Importação de dados em massa
+
+### Integração com Importação de Dados
+- [x] Botão "Importar Dados" no painel ADM
+- [x] Wizard de importação guiada
+- [x] Mapeamento de campos de sistemas legados
+- [x] Preview e validação antes de importar
+- [x] Relatório de importação com erros/sucessos
+- [ ] Rollback em caso de falha
+
+### Segurança e Validação
+- [ ] Hash de senhas com bcrypt
+- [ ] Tokens JWT para sessão
+- [ ] Rate limiting para tentativas de login
+- [ ] Validação de email
+- [x] Bloqueio após 5 tentativas falhas

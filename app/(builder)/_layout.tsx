@@ -56,36 +56,42 @@ export default function BuilderTabLayout() {
         }}
       />
       <Tabs.Screen
+        name="admin"
+        options={{
+          title: "Gestão",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={26} name="person.2.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="warranties"
         options={{
-          title: "Garantias",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="checkmark.shield.fill" color={color} />
-          ),
+          href: null, // Movido para submenu
         }}
       />
       <Tabs.Screen
         name="invoices"
         options={{
-          title: "NFs",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="doc.text.image" color={color} />
-          ),
+          href: null, // Movido para submenu
         }}
       />
       <Tabs.Screen
         name="manual-builder"
         options={{
-          title: "Manual",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="doc.richtext.fill" color={color} />
-          ),
+          href: null, // Movido para submenu
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          href: null, // Hide from tab bar
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="branding"
+        options={{
+          href: null,
         }}
       />
     </Tabs>
