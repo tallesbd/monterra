@@ -1,8 +1,11 @@
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
+
+// Importar ícone AT com silhueta de pessoa
+const iconAT = require("@/assets/images/icon-at.png");
 
 /**
  * Tela inicial do Manual Deluxe
@@ -20,6 +23,7 @@ export default function IndexScreen() {
       icon: "house.fill" as const,
       route: "/(tabs)",
       color: colors.primary,
+      useImage: false,
     },
     {
       id: "technician",
@@ -28,6 +32,7 @@ export default function IndexScreen() {
       icon: "wrench.fill" as const,
       route: "/(technician)",
       color: "#10B981",
+      useImage: true, // Usar imagem com silhueta de pessoa
     },
     {
       id: "manager",
@@ -36,6 +41,7 @@ export default function IndexScreen() {
       icon: "building.2.fill" as const,
       route: "/(manager)",
       color: "#8B5CF6",
+      useImage: false,
     },
     {
       id: "builder",
@@ -44,6 +50,7 @@ export default function IndexScreen() {
       icon: "hammer.fill" as const,
       route: "/(builder)",
       color: "#F59E0B",
+      useImage: false,
     },
   ];
 
@@ -70,10 +77,18 @@ export default function IndexScreen() {
               >
                 <View className="flex-row items-center gap-4">
                   <View
-                    className="w-14 h-14 rounded-full items-center justify-center"
-                    style={{ backgroundColor: `${module.color}20` }}
+                    className="w-14 h-14 rounded-full items-center justify-center overflow-hidden"
+                    style={{ backgroundColor: module.useImage ? "#FFFFFF" : `${module.color}20` }}
                   >
-                    <IconSymbol name={module.icon} size={28} color={module.color} />
+                    {module.useImage ? (
+                      <Image 
+                        source={iconAT} 
+                        style={{ width: 48, height: 48 }}
+                        resizeMode="contain"
+                      />
+                    ) : (
+                      <IconSymbol name={module.icon} size={28} color={module.color} />
+                    )}
                   </View>
                   <View className="flex-1">
                     <Text className="text-xl font-bold text-foreground mb-1">{module.title}</Text>

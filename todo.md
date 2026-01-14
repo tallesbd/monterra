@@ -1002,3 +1002,19 @@ Nota: O site institucional completo (https://8082-...) e o script de apresentaç
 - [x] Gerar novo ícone com silhueta de pessoa bem definida (técnico de macacão com chave inglesa)
 - [x] Aplicar ícone no módulo Técnico AT (icon-at.png, icon-technician.png)
 - [x] Verificar exibição correta no aplicativo
+
+
+---
+
+## Sprint v20.2 - Integração do Ícone AT na Tela de Seleção
+
+### Problema Identificado
+- Ícone AT gerado mas não exibido na tela de seleção de módulos
+- Tela ainda mostra círculo verde sem ícone
+
+### Solução
+- [x] Localizar arquivo da tela de seleção de módulos (app/index.tsx)
+- [x] Atualizar código para usar imagem do ícone AT (Image component)
+- [x] Importar icon-at.png com require()
+- [x] Adicionar flag useImage para módulo technician
+- [x] Verificar exibição correta no aplicativo (ícone com silhueta de técnico visível)
