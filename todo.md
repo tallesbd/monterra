@@ -1143,3 +1143,11 @@ Integrar sistema com domínio manualdeluxe.com, criar interface web para desktop
 - [x] Integrar sistema de login existente
 - [x] Redirecionar para dashboard após login
 - [x] Suporte a login master (Terrazzas, Admin)
+
+---
+
+## Sprint v24.0 - Remoção OAuth (13/01/2026)
+
+- [ ] Remover botão de login OAuth (Google/Apple) da tela de login
+- [ ] Remover botão de login OAuth da rota /app
+- [ ] Manter apenas login via email/senha

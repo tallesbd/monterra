@@ -14,13 +14,11 @@ import {
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import * as SecureStore from "expo-secure-store";
-import * as WebBrowser from "expo-web-browser";
 
 import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { useAuth } from "@/hooks/use-auth";
-import { getLoginUrl } from "@/constants/oauth";
 
 // Credenciais Master para implantação
 const MASTER_CREDENTIALS = [
@@ -139,29 +137,6 @@ export default function AppLoginScreen() {
       }
     } catch (err) {
       setError("Erro ao fazer login. Tente novamente.");
-    } finally {
-      setIsLoggingIn(false);
-    }
-  };
-
-  const handleOAuthLogin = async () => {
-    handleHaptic();
-    setIsLoggingIn(true);
-
-    try {
-      const loginUrl = getLoginUrl();
-
-      if (Platform.OS === "web") {
-        window.location.href = loginUrl;
-      } else {
-        const result = await WebBrowser.openAuthSessionAsync(loginUrl, undefined);
-
-        if (result.type === "success") {
-          await refresh();
-        }
-      }
-    } catch (error) {
-      console.error("Erro no login:", error);
     } finally {
       setIsLoggingIn(false);
     }
@@ -315,24 +290,6 @@ export default function AppLoginScreen() {
                   )}
                 </TouchableOpacity>
 
-                {/* Divisor */}
-                <View className="flex-row items-center my-4">
-                  <View className="flex-1 h-px bg-border" />
-                  <Text className="text-muted mx-4">ou</Text>
-                  <View className="flex-1 h-px bg-border" />
-                </View>
-
-                {/* Login com Google */}
-                <TouchableOpacity
-                  onPress={handleOAuthLogin}
-                  disabled={isLoggingIn}
-                  className="flex-row items-center justify-center py-4 rounded-xl border border-border bg-background"
-                >
-                  <Text className="text-lg mr-2">🔐</Text>
-                  <Text className="text-foreground font-medium">
-                    Continuar com Google
-                  </Text>
-                </TouchableOpacity>
 
                 {/* Solicitar Acesso */}
                 <View className="items-center mt-6">
