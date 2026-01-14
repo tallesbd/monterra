@@ -1124,3 +1124,22 @@ Integrar sistema com domínio manualdeluxe.com, criar interface web para desktop
 - [ ] Configurar CORS para manualdeluxe.com
 - [ ] Preparar deploy para Vercel
 - [ ] Documentar configuração DNS
+
+---
+
+## Sprint v23.0 - Landing Page e Rota /app (13/01/2026)
+
+### Landing Page (manualdeluxe.com)
+- [x] Redesign completo da landing page
+- [x] Hero section com proposta de valor clara
+- [x] Seção de features/benefícios
+- [x] Seção de planos e preços
+- [x] Seção de depoimentos/clientes
+- [x] CTA para download do app e acesso web
+- [x] Footer com links e contato
+
+### Rota /app (manualdeluxe.com/app)
+- [x] Criar rota /app para acesso web
+- [x] Integrar sistema de login existente
+- [x] Redirecionar para dashboard após login
+- [x] Suporte a login master (Terrazzas, Admin)
