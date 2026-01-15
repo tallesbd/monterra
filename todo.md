@@ -1151,3 +1151,16 @@ Integrar sistema com domínio manualdeluxe.com, criar interface web para desktop
 - [ ] Remover botão de login OAuth (Google/Apple) da tela de login
 - [ ] Remover botão de login OAuth da rota /app
 - [ ] Manter apenas login via email/senha
+
+---
+
+## Sprint v25.0 - Configuração PWA (13/01/2026)
+
+- [x] Configurar app.config.ts para web/PWA
+- [x] Atualizar manifest.json com metadados corretos
+- [x] Criar service worker para cache offline
+- [x] Registrar service worker no _layout.tsx
+- [x] Adicionar meta tags PWA no HTML
+- [x] Criar hook use-platform-features
+- [x] Testar build web localmente
+- [ ] Publicar versão PWA
