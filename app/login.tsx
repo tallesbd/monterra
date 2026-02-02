@@ -2,38 +2,23 @@ import { Text, View, TouchableOpacity, Platform, ActivityIndicator, TextInput, S
 import { useState, useEffect } from "react";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
+import * as WebBrowser from "expo-web-browser";
 import * as SecureStore from "expo-secure-store";
 
 import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { useAuth } from "@/hooks/use-auth";
+import { getLoginUrl } from "@/constants/oauth";
 
-// Credenciais Master para implantação
-const MASTER_CREDENTIALS = [
-  {
-    email: "admin@manualdeluxe.com",
-    password: "ManualDeluxe@2026!",
-    role: "developer",
-    name: "Administrador Manual Deluxe",
-    builderCode: "PILOTO-001",
-  },
-  {
-    email: "talles.afonso@terrazzas.com.br",
-    password: "Terrazzas@2026!",
-    role: "developer",
-    name: "Talles Afonso - Terrazzas",
-    builderCode: "TERRAZZAS-2026",
-  },
-];
-
-// Função para validar credenciais master
-function validateMasterCredentials(email: string, password: string) {
-  const credential = MASTER_CREDENTIALS.find(
-    (c) => c.email.toLowerCase() === email.toLowerCase() && c.password === password
-  );
-  return credential || null;
-}
+// Credenciais ADM para construtora piloto (primeira implantação)
+const ADM_CREDENTIALS = {
+  email: "admin@manualdeluxe.com",
+  password: "ManualDeluxe@2026!",
+  role: "admin",
+  name: "Administrador Manual Deluxe",
+  builderId: "PILOTO-001",
+};
 
 export default function LoginScreen() {
   const colors = useColors();
@@ -62,6 +47,32 @@ export default function LoginScreen() {
     }
   }, [isAuthenticated, user]);
 
+  const handleOAuthLogin = async () => {
+    handleHaptic();
+    setIsLoggingIn(true);
+
+    try {
+      const loginUrl = getLoginUrl();
+      
+      if (Platform.OS === "web") {
+        window.location.href = loginUrl;
+      } else {
+        const result = await WebBrowser.openAuthSessionAsync(
+          loginUrl,
+          undefined
+        );
+
+        if (result.type === "success") {
+          await refresh();
+        }
+      }
+    } catch (error) {
+      console.error("Erro no login:", error);
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
   const handleEmailLogin = async () => {
     if (isBlocked) {
       Alert.alert(
@@ -83,16 +94,18 @@ export default function LoginScreen() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      // Verificar credenciais Master
-      const credential = validateMasterCredentials(email, password);
-      if (credential) {
+      // Verificar credenciais ADM
+      if (
+        email.toLowerCase() === ADM_CREDENTIALS.email.toLowerCase() &&
+        password === ADM_CREDENTIALS.password
+      ) {
         await SecureStore.setItemAsync(
           "user_session",
           JSON.stringify({
-            email: credential.email,
-            name: credential.name,
-            role: credential.role,
-            builderCode: credential.builderCode,
+            email: ADM_CREDENTIALS.email,
+            name: ADM_CREDENTIALS.name,
+            role: ADM_CREDENTIALS.role,
+            builderId: ADM_CREDENTIALS.builderId,
             loginAt: new Date().toISOString(),
           })
         );
@@ -251,19 +264,14 @@ export default function LoginScreen() {
                   )}
                 </TouchableOpacity>
 
-                {/* Credenciais Master (desenvolvimento) */}
+                {/* Credenciais ADM (desenvolvimento) */}
                 {__DEV__ && (
                   <View className="mt-4 p-3 bg-warning/10 rounded-lg border border-warning/30">
-                    <Text className="text-warning font-bold text-xs mb-2">
-                      🔐 Credenciais Master (Dev)
+                    <Text className="text-warning font-bold text-xs mb-1">
+                      🔐 Credenciais ADM (Dev)
                     </Text>
-                    {MASTER_CREDENTIALS.map((cred, idx) => (
-                      <View key={idx} className="mb-2">
-                        <Text className="text-muted text-xs font-semibold">{cred.builderCode}:</Text>
-                        <Text className="text-muted text-xs">Email: {cred.email}</Text>
-                        <Text className="text-muted text-xs">Senha: {cred.password}</Text>
-                      </View>
-                    ))}
+                    <Text className="text-muted text-xs">Email: {ADM_CREDENTIALS.email}</Text>
+                    <Text className="text-muted text-xs">Senha: {ADM_CREDENTIALS.password}</Text>
                   </View>
                 )}
               </View>
@@ -286,17 +294,38 @@ export default function LoginScreen() {
                   </View>
                 </View>
 
-                {/* Botão de Login */}
+                {/* Botões de Login */}
                 <View className="gap-3 mb-6">
+                  {/* Login com OAuth */}
+                  <TouchableOpacity
+                    className={`rounded-xl p-4 items-center ${
+                      isLoggingIn ? "bg-primary/50" : "bg-primary"
+                    }`}
+                    activeOpacity={0.8}
+                    onPress={handleOAuthLogin}
+                    disabled={isLoggingIn}
+                  >
+                    {isLoggingIn ? (
+                      <ActivityIndicator color="#fff" />
+                    ) : (
+                      <View className="flex-row items-center">
+                        <IconSymbol name="person.fill" size={20} color="#fff" />
+                        <Text className="text-base font-semibold text-white ml-2">
+                          Entrar com Manus
+                        </Text>
+                      </View>
+                    )}
+                  </TouchableOpacity>
+
                   {/* Login com Email/Senha */}
                   <TouchableOpacity
-                    className="rounded-xl p-4 items-center bg-primary"
+                    className="rounded-xl p-4 items-center bg-surface border border-border"
                     activeOpacity={0.8}
                     onPress={() => setShowEmailLogin(true)}
                   >
                     <View className="flex-row items-center">
-                      <IconSymbol name="paperplane.fill" size={20} color="#fff" />
-                      <Text className="text-base font-semibold text-white ml-2">
+                      <IconSymbol name="paperplane.fill" size={20} color={colors.foreground} />
+                      <Text className="text-base font-medium text-foreground ml-2">
                         Entrar com Email
                       </Text>
                     </View>
@@ -306,7 +335,7 @@ export default function LoginScreen() {
                 {/* Separador */}
                 <View className="flex-row items-center mb-6">
                   <View className="flex-1 h-px bg-border" />
-                  <Text className="mx-4 text-muted text-xs">outras opções</Text>
+                  <Text className="mx-4 text-muted text-xs">ou</Text>
                   <View className="flex-1 h-px bg-border" />
                 </View>
 

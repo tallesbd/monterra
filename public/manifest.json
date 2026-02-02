@@ -1,11 +1,11 @@
 {
-  "name": "Manual Deluxe - Gestão Inteligente para Edifícios de Luxo",
+  "name": "ManualLuxo",
   "short_name": "ManualLuxo",
-  "description": "Plataforma completa para proprietários, síndicos e construtoras. Manuais digitais, assistência técnica, dossiê jurídico e muito mais.",
+  "description": "Plataforma integrada para manuais dinâmicos, gestão de assistência técnica e dossiê jurídico em edifícios residenciais de luxo",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#1E3A5F",
+  "background_color": "#0A1628",
+  "theme_color": "#0A1628",
   "orientation": "portrait-primary",
   "icons": [
     {
