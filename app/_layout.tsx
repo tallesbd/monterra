@@ -92,6 +92,10 @@ export default function RootLayout() {
                 <Stack.Screen name="index" />
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="(tabs)/assistente" options={{ presentation: "modal", headerShown: false }} />
+                <Stack.Screen name="(tabs)/codex" options={{ headerShown: false }} />
+                <Stack.Screen name="(tabs)/custos" options={{ headerShown: false }} />
+                <Stack.Screen name="(tabs)/privatum" options={{ headerShown: false }} />
+                <Stack.Screen name="(tabs)/perfil" options={{ headerShown: false }} />
                 <Stack.Screen name="(technician)" />
                 <Stack.Screen name="(manager)" />
                 <Stack.Screen name="(builder)" />
