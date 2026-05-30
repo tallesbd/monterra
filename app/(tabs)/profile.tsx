@@ -1,4 +1,7 @@
-import { ScrollView, Text, View, TouchableOpacity, Switch, Platform, Linking } from "react-native";
+import {
+  ScrollView, Text, View, TouchableOpacity,
+  Switch, Alert, Platform
+} from "react-native";
 import { useState } from "react";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
@@ -6,285 +9,350 @@ import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol, IconSymbolName } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 
-// Dados de demonstração do usuário
-const DEMO_USER = {
-  name: "Roberto Mendes",
-  email: "roberto.mendes@email.com",
-  phone: "+55 11 99999-8888",
-  role: "Proprietário",
-};
+type UserRole = "owner" | "manager" | "supplier" | "admin";
 
-const DEMO_PROPERTY = {
-  name: "Edifício Grand Palais",
-  unit: "Cobertura 2401",
-  tower: "Torre Norte",
-  area: "450m²",
-  address: "Av. Brigadeiro Faria Lima, 3000",
-  city: "São Paulo - SP",
-  deliveryDate: "01 Nov 2025",
-};
+interface AccessProfile {
+  role: UserRole;
+  label: string;
+  description: string;
+  icon: IconSymbolName;
+  color: string;
+  permissions: string[];
+}
 
-const DEMO_CONTACTS = [
-  { id: "1", name: "Síndico - Carlos Alberto", phone: "+55 11 98888-7777", icon: "person.fill" as IconSymbolName },
-  { id: "2", name: "Administradora Luxo", phone: "+55 11 3333-4444", icon: "building.2.fill" as IconSymbolName },
-  { id: "3", name: "Emergência 24h", phone: "+55 11 5555-6666", icon: "phone.fill" as IconSymbolName },
+const ACCESS_PROFILES: AccessProfile[] = [
+  {
+    role: "owner", label: "Proprietário", icon: "house.fill", color: "#B8860B",
+    description: "Acesso completo às 3 camadas do seu imóvel",
+    permissions: ["Manual Vivo completo", "Assistência Técnica", "Concierge Residencial", "Aprovação de tickets", "Upload de documentos"],
+  },
+  {
+    role: "manager", label: "Síndico / Administrador", icon: "building.2.fill", color: "#8B5CF6",
+    description: "Gestão de múltiplos imóveis e fornecedores",
+    permissions: ["Dashboard consolidado", "Gestão de equipes", "Relatórios e analytics", "Aprovação de fornecedores", "Acesso a todos os imóveis"],
+  },
+  {
+    role: "supplier", label: "Fornecedor Premium", icon: "wrench.and.screwdriver.fill", color: "#0EA5E9",
+    description: "Acesso restrito aos chamados designados",
+    permissions: ["Tickets designados", "Atualização de status", "Upload de fotos", "Protocolo NDA aplicado", "Sem acesso aos dados pessoais"],
+  },
+  {
+    role: "admin", label: "Administrador da Plataforma", icon: "shield.fill", color: "#DC2626",
+    description: "Controle total da plataforma",
+    permissions: ["Gestão de usuários", "Configurações globais", "Auditoria completa", "Gestão de planos", "Acesso a todos os módulos"],
+  },
 ];
 
-const DEMO_DOCUMENTS = [
-  { id: "1", name: "Contrato de Compra e Venda", type: "PDF", size: "2.4 MB" },
-  { id: "2", name: "Planta do Apartamento", type: "PDF", size: "5.1 MB" },
-  { id: "3", name: "Memorial Descritivo", type: "PDF", size: "1.8 MB" },
-  { id: "4", name: "Convenção do Condomínio", type: "PDF", size: "890 KB" },
+const NOTIFICATION_SETTINGS = [
+  { id: "warranty_expiry", label: "Vencimento de garantias", description: "Alertas 30, 15 e 7 dias antes", enabled: true },
+  { id: "ticket_update", label: "Atualizações de chamados", description: "Status e mensagens de técnicos", enabled: true },
+  { id: "maintenance", label: "Lembretes de manutenção", description: "1 semana e 1 dia antes", enabled: true },
+  { id: "concierge", label: "Confirmações de serviços", description: "Concierge e agendamentos", enabled: false },
+  { id: "security", label: "Alertas de segurança", description: "Incidentes críticos 24/7", enabled: true },
 ];
 
 export default function ProfileScreen() {
   const colors = useColors();
-  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [maintenanceAlerts, setMaintenanceAlerts] = useState(true);
-  const [ticketUpdates, setTicketUpdates] = useState(true);
+  const colorScheme = useColorScheme();
+  const [currentRole, setCurrentRole] = useState<UserRole>("owner");
+  const [notifications, setNotifications] = useState(NOTIFICATION_SETTINGS);
+  const [darkMode, setDarkMode] = useState(colorScheme === "dark");
 
-  const handleHaptic = () => {
-    if (Platform.OS !== "web") {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    }
+  const hap = () => { if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); };
+
+  const currentProfile = ACCESS_PROFILES.find(p => p.role === currentRole)!;
+
+  const toggleNotification = (id: string) => {
+    hap();
+    setNotifications(prev => prev.map(n => n.id === id ? { ...n, enabled: !n.enabled } : n));
   };
 
-  const handleCall = (phone: string) => {
-    handleHaptic();
-    Linking.openURL(`tel:${phone.replace(/\D/g, "")}`);
-  };
-
-  const renderSettingRow = (
-    icon: IconSymbolName,
-    title: string,
-    value: boolean,
-    onValueChange: (value: boolean) => void
-  ) => (
-    <View className="flex-row items-center justify-between py-4 border-b border-border">
-      <View className="flex-row items-center flex-1">
-        <View className="w-8 h-8 rounded-lg bg-primary/10 items-center justify-center mr-3">
-          <IconSymbol name={icon} size={16} color={colors.primary} />
-        </View>
-        <Text className="text-sm text-foreground">{title}</Text>
-      </View>
-      <Switch
-        value={value}
-        onValueChange={(val) => {
-          handleHaptic();
-          onValueChange(val);
-        }}
-        trackColor={{ false: colors.border, true: colors.primary }}
-        thumbColor="#FFFFFF"
-      />
-    </View>
-  );
-
-  const renderMenuRow = (icon: IconSymbolName, title: string, subtitle?: string, onPress?: () => void) => (
-    <TouchableOpacity
-      className="flex-row items-center py-4 border-b border-border"
-      activeOpacity={0.7}
-      onPress={() => {
-        handleHaptic();
-        onPress?.();
-      }}
-    >
-      <View className="w-8 h-8 rounded-lg bg-primary/10 items-center justify-center mr-3">
-        <IconSymbol name={icon} size={16} color={colors.primary} />
-      </View>
-      <View className="flex-1">
-        <Text className="text-sm text-foreground">{title}</Text>
-        {subtitle && <Text className="text-xs text-muted mt-0.5">{subtitle}</Text>}
-      </View>
-      <IconSymbol name="chevron.right" size={16} color={colors.muted} />
-    </TouchableOpacity>
-  );
+  const PROPERTY_INFO = [
+    { label: "Imóvel", value: "Grand Palais Residences" },
+    { label: "Unidade", value: "Cobertura 2401 — Torre Norte" },
+    { label: "Área", value: "450 m²" },
+    { label: "Contrato Manual Deluxe", value: "Premium — Ativo" },
+    { label: "Conta desde", value: "Janeiro 2024" },
+  ];
 
   return (
     <ScreenContainer>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }}>
-        {/* Header */}
-        <View className="px-6 pt-4 pb-6">
-          <Text className="text-2xl font-bold text-foreground">Perfil</Text>
+      <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+        {/* ── Header ── */}
+        <View style={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 20 }}>
+          <Text style={{ fontSize: 22, fontWeight: "800", color: colors.foreground }}>Perfil</Text>
         </View>
 
-        {/* User Card */}
-        <View className="mx-6 bg-surface rounded-2xl p-5 border border-border mb-6">
+        {/* ── User Card ── */}
+        <View style={{
+          marginHorizontal: 24, backgroundColor: colors.surface, borderRadius: 20,
+          padding: 20, borderWidth: 1, borderColor: colors.border, marginBottom: 20,
+        }}>
           <View className="flex-row items-center mb-4">
-            <View className="w-16 h-16 rounded-full bg-primary items-center justify-center mr-4">
-              <Text className="text-2xl font-bold text-white">
-                {DEMO_USER.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
-              </Text>
+            <View style={{
+              width: 64, height: 64, borderRadius: 32, backgroundColor: colors.primary,
+              alignItems: "center", justifyContent: "center", marginRight: 16,
+              borderWidth: 3, borderColor: colors.gold,
+            }}>
+              <Text style={{ fontSize: 24, fontWeight: "800", color: "#fff" }}>CM</Text>
             </View>
             <View className="flex-1">
-              <Text className="text-lg font-semibold text-foreground">{DEMO_USER.name}</Text>
-              <Text className="text-sm text-muted">{DEMO_USER.role}</Text>
+              <Text style={{ fontSize: 18, fontWeight: "800", color: colors.foreground }}>Carlos Mendonça</Text>
+              <Text style={{ fontSize: 13, color: colors.muted }}>carlos@mendonca.com.br</Text>
+              <View style={{
+                flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4,
+                backgroundColor: `${colors.gold}18`, paddingHorizontal: 8, paddingVertical: 3,
+                borderRadius: 20, alignSelf: "flex-start",
+              }}>
+                <IconSymbol name={currentProfile.icon} size={11} color={colors.gold} />
+                <Text style={{ fontSize: 11, fontWeight: "700", color: colors.gold }}>{currentProfile.label}</Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Role permissions */}
+          <View style={{
+            backgroundColor: `${currentProfile.color}10`, borderRadius: 12, padding: 12,
+            borderWidth: 1, borderColor: `${currentProfile.color}25`,
+          }}>
+            <Text style={{ fontSize: 12, fontWeight: "700", color: currentProfile.color, marginBottom: 6 }}>
+              Permissões do perfil
+            </Text>
+            {currentProfile.permissions.map((perm, i) => (
+              <View key={i} className="flex-row items-center gap-2 mb-1">
+                <IconSymbol name="checkmark.circle.fill" size={12} color={currentProfile.color} />
+                <Text style={{ fontSize: 12, color: colors.foreground }}>{perm}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* ── Switch Role (Demo) ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 20 }}>
+          <Text style={{ fontSize: 15, fontWeight: "700", color: colors.foreground, marginBottom: 10 }}>
+            Trocar Perfil de Acesso
+          </Text>
+          <Text style={{ fontSize: 12, color: colors.muted, marginBottom: 12 }}>
+            Selecione seu perfil para ver a experiência correspondente
+          </Text>
+          <View style={{ gap: 8 }}>
+            {ACCESS_PROFILES.map((profile) => (
+              <TouchableOpacity
+                key={profile.role}
+                onPress={() => { hap(); setCurrentRole(profile.role); }}
+                style={{
+                  flexDirection: "row", alignItems: "center",
+                  backgroundColor: currentRole === profile.role ? `${profile.color}15` : colors.surface,
+                  borderRadius: 14, padding: 14, borderWidth: 2,
+                  borderColor: currentRole === profile.role ? profile.color : colors.border,
+                }}
+                activeOpacity={0.75}
+              >
+                <View style={{
+                  width: 38, height: 38, borderRadius: 10, marginRight: 12,
+                  backgroundColor: `${profile.color}20`, alignItems: "center", justifyContent: "center",
+                }}>
+                  <IconSymbol name={profile.icon} size={18} color={profile.color} />
+                </View>
+                <View className="flex-1">
+                  <Text style={{ fontSize: 14, fontWeight: "700", color: colors.foreground }}>{profile.label}</Text>
+                  <Text style={{ fontSize: 11, color: colors.muted }}>{profile.description}</Text>
+                </View>
+                {currentRole === profile.role && (
+                  <IconSymbol name="checkmark.circle.fill" size={20} color={profile.color} />
+                )}
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+
+        {/* ── Property Info ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 20 }}>
+          <Text style={{ fontSize: 15, fontWeight: "700", color: colors.foreground, marginBottom: 10 }}>
+            Informações do Imóvel
+          </Text>
+          <View style={{
+            backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.border, overflow: "hidden",
+          }}>
+            {PROPERTY_INFO.map((item, i) => (
+              <View key={i} style={{
+                flexDirection: "row", alignItems: "center", justifyContent: "space-between",
+                padding: 14, borderBottomWidth: i < PROPERTY_INFO.length - 1 ? 1 : 0,
+                borderBottomColor: colors.border,
+              }}>
+                <Text style={{ fontSize: 13, color: colors.muted }}>{item.label}</Text>
+                <Text style={{ fontSize: 13, fontWeight: "600", color: colors.foreground, textAlign: "right", flex: 1, marginLeft: 16 }}>
+                  {item.value}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* ── Notifications ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 20 }}>
+          <Text style={{ fontSize: 15, fontWeight: "700", color: colors.foreground, marginBottom: 10 }}>
+            Notificações
+          </Text>
+          <View style={{
+            backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.border, overflow: "hidden",
+          }}>
+            {notifications.map((notif, i) => (
+              <View key={notif.id} style={{
+                flexDirection: "row", alignItems: "center", justifyContent: "space-between",
+                padding: 14, borderBottomWidth: i < notifications.length - 1 ? 1 : 0,
+                borderBottomColor: colors.border,
+              }}>
+                <View className="flex-1 mr-4">
+                  <Text style={{ fontSize: 13, fontWeight: "600", color: colors.foreground }}>{notif.label}</Text>
+                  <Text style={{ fontSize: 11, color: colors.muted, marginTop: 1 }}>{notif.description}</Text>
+                </View>
+                <Switch
+                  value={notif.enabled}
+                  onValueChange={() => toggleNotification(notif.id)}
+                  trackColor={{ false: colors.border, true: `${colors.gold}60` }}
+                  thumbColor={notif.enabled ? colors.gold : colors.muted}
+                />
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* ── Appearance ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 20 }}>
+          <Text style={{ fontSize: 15, fontWeight: "700", color: colors.foreground, marginBottom: 10 }}>
+            Aparência
+          </Text>
+          <View style={{
+            backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.border,
+          }}>
+            <View style={{
+              flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 14,
+              borderBottomWidth: 1, borderBottomColor: colors.border,
+            }}>
+              <View className="flex-row items-center gap-3">
+                <View style={{
+                  width: 34, height: 34, borderRadius: 8, backgroundColor: `${colors.primary}15`,
+                  alignItems: "center", justifyContent: "center",
+                }}>
+                  <IconSymbol name="moon.fill" size={16} color={colors.primary} />
+                </View>
+                <View>
+                  <Text style={{ fontSize: 13, fontWeight: "600", color: colors.foreground }}>Modo Escuro</Text>
+                  <Text style={{ fontSize: 11, color: colors.muted }}>Design premium noturno</Text>
+                </View>
+              </View>
+              <Switch
+                value={darkMode}
+                onValueChange={() => { hap(); setDarkMode(!darkMode); }}
+                trackColor={{ false: colors.border, true: `${colors.primary}60` }}
+                thumbColor={darkMode ? colors.primary : colors.muted}
+              />
             </View>
             <TouchableOpacity
-              className="w-10 h-10 rounded-full bg-primary/10 items-center justify-center"
-              activeOpacity={0.7}
-              onPress={handleHaptic}
+              onPress={() => { hap(); router.push("/dev/theme-lab" as any); }}
+              style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 14 }}
             >
-              <IconSymbol name="pencil" size={18} color={colors.primary} />
+              <View className="flex-row items-center gap-3">
+                <View style={{
+                  width: 34, height: 34, borderRadius: 8, backgroundColor: `${colors.gold}15`,
+                  alignItems: "center", justifyContent: "center",
+                }}>
+                  <IconSymbol name="paintpalette.fill" size={16} color={colors.gold} />
+                </View>
+                <View>
+                  <Text style={{ fontSize: 13, fontWeight: "600", color: colors.foreground }}>Lab de Temas</Text>
+                  <Text style={{ fontSize: 11, color: colors.muted }}>Personalização avançada</Text>
+                </View>
+              </View>
+              <IconSymbol name="chevron.right" size={16} color={colors.muted} />
             </TouchableOpacity>
           </View>
-          
-          <View className="pt-4 border-t border-border">
-            <View className="flex-row items-center mb-3">
-              <IconSymbol name="envelope.fill" size={16} color={colors.muted} />
-              <Text className="text-sm text-muted ml-3">{DEMO_USER.email}</Text>
-            </View>
-            <View className="flex-row items-center">
-              <IconSymbol name="phone.fill" size={16} color={colors.muted} />
-              <Text className="text-sm text-muted ml-3">{DEMO_USER.phone}</Text>
-            </View>
-          </View>
         </View>
 
-        {/* Property Info */}
-        <View className="mx-6 mb-6">
-          <Text className="text-lg font-semibold text-foreground mb-3">Meu Imóvel</Text>
-          <View className="bg-surface rounded-xl p-4 border border-border">
-            <View className="flex-row items-center mb-4">
-              <View className="w-12 h-12 rounded-xl bg-gold/10 items-center justify-center mr-3">
-                <IconSymbol name="building.2.fill" size={24} color={colors.gold} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-base font-semibold text-foreground">{DEMO_PROPERTY.name}</Text>
-                <Text className="text-sm text-muted">{DEMO_PROPERTY.unit} • {DEMO_PROPERTY.tower}</Text>
-              </View>
-            </View>
-            
-            <View className="bg-background rounded-lg p-3">
-              <View className="flex-row justify-between mb-2">
-                <Text className="text-xs text-muted">Área</Text>
-                <Text className="text-xs text-foreground font-medium">{DEMO_PROPERTY.area}</Text>
-              </View>
-              <View className="flex-row justify-between mb-2">
-                <Text className="text-xs text-muted">Endereço</Text>
-                <Text className="text-xs text-foreground font-medium">{DEMO_PROPERTY.address}</Text>
-              </View>
-              <View className="flex-row justify-between mb-2">
-                <Text className="text-xs text-muted">Cidade</Text>
-                <Text className="text-xs text-foreground font-medium">{DEMO_PROPERTY.city}</Text>
-              </View>
-              <View className="flex-row justify-between">
-                <Text className="text-xs text-muted">Data de Entrega</Text>
-                <Text className="text-xs text-foreground font-medium">{DEMO_PROPERTY.deliveryDate}</Text>
-              </View>
-            </View>
-          </View>
-        </View>
-
-        {/* Contacts */}
-        <View className="mx-6 mb-6">
-          <Text className="text-lg font-semibold text-foreground mb-3">Contatos Importantes</Text>
-          <View className="bg-surface rounded-xl border border-border overflow-hidden">
-            {DEMO_CONTACTS.map((contact, index) => (
+        {/* ── Settings Actions ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 20 }}>
+          <Text style={{ fontSize: 15, fontWeight: "700", color: colors.foreground, marginBottom: 10 }}>
+            Configurações
+          </Text>
+          <View style={{
+            backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.border, overflow: "hidden",
+          }}>
+            {[
+              { label: "Documentos & certificados", icon: "doc.badge.gearshape.fill" as IconSymbolName, route: "/settings/certificates" },
+              { label: "WhatsApp Business", icon: "message.fill" as IconSymbolName, route: "/settings/whatsapp" },
+              { label: "Notificações push", icon: "bell.badge.fill" as IconSymbolName, route: "/settings/notifications" },
+              { label: "Plano e assinatura", icon: "creditcard.fill" as IconSymbolName, route: "/plans" },
+            ].map((item, i) => (
               <TouchableOpacity
-                key={contact.id}
-                className={`flex-row items-center p-4 ${
-                  index < DEMO_CONTACTS.length - 1 ? "border-b border-border" : ""
-                }`}
+                key={i}
+                onPress={() => { hap(); router.push(item.route as any); }}
+                style={{
+                  flexDirection: "row", alignItems: "center", padding: 14,
+                  borderBottomWidth: i < 3 ? 1 : 0, borderBottomColor: colors.border,
+                }}
                 activeOpacity={0.7}
-                onPress={() => handleCall(contact.phone)}
               >
-                <View className="w-10 h-10 rounded-full bg-accent/10 items-center justify-center mr-3">
-                  <IconSymbol name={contact.icon} size={18} color={colors.accent} />
+                <View style={{
+                  width: 34, height: 34, borderRadius: 8, backgroundColor: `${colors.primary}12`,
+                  alignItems: "center", justifyContent: "center", marginRight: 12,
+                }}>
+                  <IconSymbol name={item.icon} size={16} color={colors.primary} />
                 </View>
-                <View className="flex-1">
-                  <Text className="text-sm font-medium text-foreground">{contact.name}</Text>
-                  <Text className="text-xs text-muted mt-0.5">{contact.phone}</Text>
-                </View>
-                <View className="w-8 h-8 rounded-full bg-success/10 items-center justify-center">
-                  <IconSymbol name="phone.fill" size={14} color={colors.success} />
-                </View>
+                <Text style={{ flex: 1, fontSize: 13, fontWeight: "500", color: colors.foreground }}>{item.label}</Text>
+                <IconSymbol name="chevron.right" size={15} color={colors.muted} />
               </TouchableOpacity>
             ))}
           </View>
         </View>
 
-        {/* Documents */}
-        <View className="mx-6 mb-6">
-          <View className="flex-row items-center justify-between mb-3">
-            <Text className="text-lg font-semibold text-foreground">Documentos</Text>
-            <TouchableOpacity onPress={handleHaptic}>
-              <Text className="text-sm font-medium text-primary">Ver todos</Text>
-            </TouchableOpacity>
-          </View>
-          <View className="bg-surface rounded-xl border border-border overflow-hidden">
-            {DEMO_DOCUMENTS.map((doc, index) => (
-              <TouchableOpacity
-                key={doc.id}
-                className={`flex-row items-center p-4 ${
-                  index < DEMO_DOCUMENTS.length - 1 ? "border-b border-border" : ""
-                }`}
-                activeOpacity={0.7}
-                onPress={handleHaptic}
-              >
-                <View className="w-10 h-10 rounded-lg bg-error/10 items-center justify-center mr-3">
-                  <IconSymbol name="doc.fill" size={18} color={colors.error} />
-                </View>
-                <View className="flex-1">
-                  <Text className="text-sm font-medium text-foreground">{doc.name}</Text>
-                  <Text className="text-xs text-muted mt-0.5">{doc.type} • {doc.size}</Text>
-                </View>
-                <IconSymbol name="arrow.down.circle.fill" size={22} color={colors.primary} />
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* Settings */}
-        <View className="mx-6 mb-6">
-          <Text className="text-lg font-semibold text-foreground mb-3">Configurações</Text>
-          <View className="bg-surface rounded-xl px-4 border border-border">
-            {renderMenuRow(
-              "bell.fill",
-              "Notificações",
-              "Configurar alertas e lembretes",
-              () => router.push("/settings/notifications" as any)
-            )}
-            {renderMenuRow(
-              "list.bullet.clipboard.fill",
-              "Checklists de Inspeção",
-              "Templates e histórico",
-              () => router.push("/technician/checklists" as any)
-            )}
-            {renderSettingRow(
-              "moon.fill",
-              "Modo Escuro",
-              false,
-              () => {}
-            )}
-          </View>
-        </View>
-
-        {/* More Options */}
-        <View className="mx-6 mb-6">
-          <Text className="text-lg font-semibold text-foreground mb-3">Mais Opções</Text>
-          <View className="bg-surface rounded-xl px-4 border border-border">
-            {renderMenuRow("info.circle.fill", "Sobre o App", "Versão 1.0.1")}
-            {renderMenuRow("doc.text.fill", "Termos de Uso")}
-            {renderMenuRow(
-              "shield.fill",
-              "Política de Privacidade",
-              "Saiba como protegemos seus dados",
-              () => Linking.openURL("https://manualdeluxe.com/privacy-policy")
-            )}
-            {renderMenuRow("envelope.fill", "Suporte", "Fale conosco")}
-          </View>
-        </View>
-
-        {/* Logout */}
-        <View className="mx-6">
+        {/* ── Support & Emergency ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 20 }}>
           <TouchableOpacity
-            className="bg-error/10 rounded-xl py-4 items-center"
-            activeOpacity={0.7}
-            onPress={handleHaptic}
+            onPress={() => { hap(); Alert.alert("Suporte Premium 24/7", "Conectando com nossa equipe especializada..."); }}
+            style={{
+              flexDirection: "row", alignItems: "center", justifyContent: "center",
+              backgroundColor: `${colors.primary}15`, borderRadius: 16, padding: 16,
+              borderWidth: 1, borderColor: `${colors.primary}30`, gap: 10,
+            }}
           >
-            <Text className="text-base font-medium text-error">Sair da Conta</Text>
+            <View style={{
+              width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primary,
+              alignItems: "center", justifyContent: "center",
+            }}>
+              <IconSymbol name="headphones" size={18} color="#fff" />
+            </View>
+            <View>
+              <Text style={{ fontSize: 14, fontWeight: "700", color: colors.primary }}>Suporte Premium 24/7</Text>
+              <Text style={{ fontSize: 11, color: colors.muted }}>Equipe dedicada ao seu imóvel</Text>
+            </View>
           </TouchableOpacity>
+        </View>
+
+        {/* ── Logout ── */}
+        <View style={{ marginHorizontal: 24 }}>
+          <TouchableOpacity
+            onPress={() => {
+              hap();
+              Alert.alert("Sair", "Deseja encerrar a sessão?", [
+                { text: "Cancelar", style: "cancel" },
+                { text: "Sair", style: "destructive", onPress: () => router.replace("/login" as any) },
+              ]);
+            }}
+            style={{
+              flexDirection: "row", alignItems: "center", justifyContent: "center",
+              borderRadius: 16, padding: 14, gap: 8,
+              borderWidth: 1, borderColor: `${colors.error}30`,
+            }}
+          >
+            <IconSymbol name="rectangle.portrait.and.arrow.right" size={16} color={colors.error} />
+            <Text style={{ fontSize: 14, fontWeight: "600", color: colors.error }}>Encerrar sessão</Text>
+          </TouchableOpacity>
+          <Text style={{ fontSize: 11, color: colors.muted, textAlign: "center", marginTop: 12 }}>
+            Manual Deluxe v2.0 • Plataforma premium para imóveis de luxo
+          </Text>
         </View>
       </ScrollView>
     </ScreenContainer>
