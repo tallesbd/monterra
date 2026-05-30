@@ -7,6 +7,10 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleDebug"
+      },
       "ios": {
         "resourceClass": "m-medium"
       }
@@ -21,13 +25,24 @@
       }
     },
     "production": {
-      "autoIncrement": false,
+      "autoIncrement": true,
       "android": {
         "buildType": "app-bundle",
-        "credentialsSource": "local"
+        "credentialsSource": "local",
+        "gradleCommand": ":app:bundleRelease"
       },
       "ios": {
         "resourceClass": "m-medium"
+      }
+    },
+    "playstore": {
+      "android": {
+        "buildType": "app-bundle",
+        "credentialsSource": "local",
+        "gradleCommand": ":app:bundleRelease"
+      },
+      "env": {
+        "APP_ENV": "production"
       }
     }
   },
@@ -35,7 +50,9 @@
     "production": {
       "android": {
         "serviceAccountKeyPath": "./google-service-account.json",
-        "track": "internal"
+        "track": "internal",
+        "applicationId": "com.monterra.app",
+        "releaseStatus": "draft"
       },
       "ios": {
         "appleId": "YOUR_APPLE_ID",

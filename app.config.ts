@@ -4,7 +4,7 @@ import type { ExpoConfig } from "expo/config";
 
 // Bundle ID format: space.manus.<project_name_dots>.<timestamp>
 // e.g., "my-app" created at 2024-01-15 10:30:45 -> "space.manus.my.app.t20240115103045"
-const bundleId = "space.manus.manualluxo.t20251224222954";
+const bundleId = "com.monterra.app";
 // Extract timestamp from bundle ID and prefix with "manus" for deep link scheme
 // e.g., "space.manus.my.app.t20240115103045" -> "manus20240115103045"
 const timestamp = bundleId.split(".").pop()?.replace(/^t/, "") ?? "";
@@ -12,11 +12,10 @@ const schemeFromBundleId = `manus${timestamp}`;
 
 const env = {
   // App branding - update these values directly (do not use env vars)
-  appName: "Manual Deluxe",
-  appSlug: "manualluxo",
-  // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
-  // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663057469205/mWLRWiEPDKFTuqLE.png",
+  appName: "Monterra",
+  appSlug: "monterra",
+  // Monterra brand identity
+  logoUrl: "",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
@@ -25,7 +24,7 @@ const env = {
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "1.1.0",
+  version: "2.0.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: env.scheme,
@@ -39,7 +38,7 @@ const config: ExpoConfig = {
   android: {
     versionCode: 10019,
     adaptiveIcon: {
-      backgroundColor: "#1E3A5F",
+      backgroundColor: "#1C2B1A",
       foregroundImage: "./assets/images/android-icon-foreground.png",
       backgroundImage: "./assets/images/android-icon-background.png",
       monochromeImage: "./assets/images/android-icon-monochrome.png",
@@ -88,9 +87,9 @@ const config: ExpoConfig = {
         image: "./assets/images/splash-icon.png",
         imageWidth: 200,
         resizeMode: "contain",
-        backgroundColor: "#ffffff",
+        backgroundColor: "#FAF8F5",
         dark: {
-          backgroundColor: "#000000",
+          backgroundColor: "#0E1210",
         },
       },
     ],
@@ -108,10 +107,10 @@ const config: ExpoConfig = {
     reactCompiler: true,
   },
   extra: {
-    privacyPolicyUrl: "https://manualdeluxe.com/privacy-policy",
-    websiteUrl: "https://manualdeluxe.com",
+    privacyPolicyUrl: "https://monterra.com.br/privacy-policy",
+    websiteUrl: "https://monterra.com.br",
     eas: {
-      projectId: "5ff02a82-43ed-4983-abb5-e58f6c998cb7",
+      projectId: "monterra-app-2026",
     },
   },
 };

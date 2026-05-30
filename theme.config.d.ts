@@ -9,8 +9,11 @@ export const themeColors: {
   warning: { light: string; dark: string };
   error: { light: string; dark: string };
   gold: { light: string; dark: string };
-  navy: { light: string; dark: string };
+  earth: { light: string; dark: string };
   accent: { light: string; dark: string };
+  stone: { light: string; dark: string };
+  cream: { light: string; dark: string };
+  navy: { light: string; dark: string };
 };
 
 declare const themeConfig: {

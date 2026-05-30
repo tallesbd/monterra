@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { View, Text } from "react-native";
+import { View } from "react-native";
 
 import { HapticTab } from "@/components/haptic-tab";
 import { IconSymbol } from "@/components/ui/icon-symbol";
@@ -35,81 +35,113 @@ export default function TabLayout() {
         tabBarLabelStyle: {
           fontSize: 10,
           fontWeight: "600",
-          letterSpacing: 0.3,
+          letterSpacing: 0.5,
         },
       }}
     >
+      {/* ── Dashboard ── */}
       <Tabs.Screen
         name="index"
         options={{
-          title: "Dashboard",
+          title: "Início",
           tabBarIcon: ({ color, focused }) => (
             <View style={{ alignItems: "center", justifyContent: "center" }}>
               <IconSymbol size={24} name="house.fill" color={color} />
               {focused && (
-                <View style={{ position: "absolute", bottom: -8, width: 4, height: 4, borderRadius: 2, backgroundColor: color }} />
+                <View style={{
+                  position: "absolute", bottom: -8, width: 4, height: 4,
+                  borderRadius: 2, backgroundColor: color,
+                }} />
               )}
             </View>
           ),
         }}
       />
+
+      {/* ── Monterra Codex — Layer 01 ── */}
       <Tabs.Screen
-        name="manual"
+        name="codex"
         options={{
-          title: "Manual Vivo",
+          title: "Codex",
           tabBarIcon: ({ color, focused }) => (
             <View style={{ alignItems: "center", justifyContent: "center" }}>
               <IconSymbol size={24} name="book.fill" color={color} />
               {focused && (
-                <View style={{ position: "absolute", bottom: -8, width: 4, height: 4, borderRadius: 2, backgroundColor: color }} />
+                <View style={{
+                  position: "absolute", bottom: -8, width: 4, height: 4,
+                  borderRadius: 2, backgroundColor: color,
+                }} />
               )}
             </View>
           ),
         }}
       />
+
+      {/* ── Monterra Custos — Layer 02 ── */}
       <Tabs.Screen
-        name="assistencia"
+        name="custos"
         options={{
-          title: "Assistência",
+          title: "Custos",
           tabBarIcon: ({ color, focused }) => (
             <View style={{ alignItems: "center", justifyContent: "center" }}>
               <IconSymbol size={24} name="wrench.and.screwdriver.fill" color={color} />
               {focused && (
-                <View style={{ position: "absolute", bottom: -8, width: 4, height: 4, borderRadius: 2, backgroundColor: color }} />
+                <View style={{
+                  position: "absolute", bottom: -8, width: 4, height: 4,
+                  borderRadius: 2, backgroundColor: color,
+                }} />
               )}
             </View>
           ),
         }}
       />
+
+      {/* ── Monterra Privatum — Layer 03 ── */}
       <Tabs.Screen
-        name="concierge"
+        name="privatum"
         options={{
-          title: "Concierge",
+          title: "Privatum",
           tabBarIcon: ({ color, focused }) => (
             <View style={{ alignItems: "center", justifyContent: "center" }}>
               <IconSymbol size={24} name="star.fill" color={color} />
               {focused && (
-                <View style={{ position: "absolute", bottom: -8, width: 4, height: 4, borderRadius: 2, backgroundColor: color }} />
+                <View style={{
+                  position: "absolute", bottom: -8, width: 4, height: 4,
+                  borderRadius: 2, backgroundColor: color,
+                }} />
               )}
             </View>
           ),
         }}
       />
+
+      {/* ── Perfil ── */}
       <Tabs.Screen
-        name="profile"
+        name="perfil"
         options={{
           title: "Perfil",
           tabBarIcon: ({ color, focused }) => (
             <View style={{ alignItems: "center", justifyContent: "center" }}>
               <IconSymbol size={24} name="person.fill" color={color} />
               {focused && (
-                <View style={{ position: "absolute", bottom: -8, width: 4, height: 4, borderRadius: 2, backgroundColor: color }} />
+                <View style={{
+                  position: "absolute", bottom: -8, width: 4, height: 4,
+                  borderRadius: 2, backgroundColor: color,
+                }} />
               )}
             </View>
           ),
         }}
       />
-      {/* Hidden tabs - keep route accessible */}
+
+      {/* ── Hidden: Assistente IA (accessible via push) ── */}
+      <Tabs.Screen name="assistente" options={{ href: null }} />
+
+      {/* ── Hidden legacy routes ── */}
+      <Tabs.Screen name="manual" options={{ href: null }} />
+      <Tabs.Screen name="assistencia" options={{ href: null }} />
+      <Tabs.Screen name="concierge" options={{ href: null }} />
+      <Tabs.Screen name="profile" options={{ href: null }} />
       <Tabs.Screen name="manuals" options={{ href: null }} />
       <Tabs.Screen name="tickets" options={{ href: null }} />
       <Tabs.Screen name="dossier" options={{ href: null }} />
